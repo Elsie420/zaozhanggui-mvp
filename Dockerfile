@@ -14,8 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     STATIC_FILES_DIR=/app/frontend/dist \
     FIXTURES_DIR=/app/docs/contracts/douyin
 
-RUN sed -i 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' /etc/apt/sources.list.d/debian.sources \
-    && apt-get update \
+RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv supervisor ca-certificates ffmpeg fonts-noto-cjk \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/venv \
@@ -27,7 +26,7 @@ WORKDIR /app
 # The project metadata declares backend/app as the wheel package path.
 COPY backend/pyproject.toml /app/pyproject.toml
 COPY backend/app /app/backend/app
-RUN pip install --no-cache-dir --index-url https://mirrors.aliyun.com/pypi/simple /app
+RUN pip install --no-cache-dir /app
 COPY backend/alembic.ini /app/backend/alembic.ini
 COPY backend/alembic /app/backend/alembic
 COPY docs/contracts /app/docs/contracts
