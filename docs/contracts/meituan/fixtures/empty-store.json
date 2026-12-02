@@ -1,0 +1,5 @@
+{
+  "synthetic": true,
+  "products": [{"offset": 0, "limit": 100, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-empty-products", "data": {"hasMore": false, "dealInfos": []}}}],
+  "verifications": [{"offset": 0, "limit": 200, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-empty-verifications", "data": {"total": 0, "couponCodes": []}}}]
+}

@@ -1,0 +1,14 @@
+{
+  "data": {
+    "error_code": 2190008,
+    "description": "access_token expired"
+  },
+  "extra": {
+    "error_code": 2190008,
+    "description": "access_token expired",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0021",
+    "now": 1794789000
+  }
+}

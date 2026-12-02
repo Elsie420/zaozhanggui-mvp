@@ -1,0 +1,2306 @@
+{
+  "methods": [
+    {
+      "response": [
+        {
+          "path": "response",
+          "type": "OCouponItemDetailQueryResponse",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem",
+          "type": "OCouponItem",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.supplementInfo",
+          "type": "String",
+          "required": "可选",
+          "description": "补充信息",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.detailRichText",
+          "type": "ODetailRichText",
+          "required": "可选",
+          "description": "图文详情",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages",
+          "type": "List<OItemMaterial>",
+          "required": "可选",
+          "description": "图文详情（图片）",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages.materialType",
+          "type": "String",
+          "required": "可选",
+          "description": "素材类型，HEAD_PIC(\"头图\"),DETAIL_PIC(\"详情图\"),ENV_PIC(\"环境图\"),QUALIFICATION_PIC(\"资质图\"),LIST_PIC(列表展示图),CONTENT_PIC(图文详情内容图)",
+          "demo": "“CONTENT_PIC”"
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages.materialUrl",
+          "type": "String",
+          "required": "可选",
+          "description": "图片地址",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages.materialHash",
+          "type": "String",
+          "required": "可选",
+          "description": "图片Hash",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages.rankWeight",
+          "type": "String",
+          "required": "可选",
+          "description": "图片排序",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailImages.materialSource",
+          "type": "String",
+          "required": "可选",
+          "description": "上传方式",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.detailRichText.detailDescription",
+          "type": "String",
+          "required": "可选",
+          "description": "图文详情（文本）",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.inMallStore",
+          "type": "OInMallStore",
+          "required": "可选",
+          "description": "场内店信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.inMallStore.inputType",
+          "type": "String",
+          "required": "可选",
+          "description": "SELECTED（选择已关联场内店）/ MANUAL（直接填写场内店）",
+          "demo": "“MANUAL”"
+        },
+        {
+          "path": "response.couponItem.inMallStore.selectInfos",
+          "type": "List<OInMallStoreSelect>",
+          "required": "可选",
+          "description": "选择型场内店列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.inMallStore.selectInfos.shopId",
+          "type": "String",
+          "required": "可选",
+          "description": "场内店 ID",
+          "demo": "“122“"
+        },
+        {
+          "path": "response.couponItem.inMallStore.selectInfos.shopName",
+          "type": "String",
+          "required": "可选",
+          "description": "场内店名称",
+          "demo": "”门店A“"
+        },
+        {
+          "path": "response.couponItem.inMallStore.manualInfos",
+          "type": "List<OInMallStoreManual>",
+          "required": "可选",
+          "description": "手动填写型场内店列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.inMallStore.manualInfos.storeType",
+          "type": "String",
+          "required": "可选",
+          "description": "场内店类型",
+          "demo": "“餐饮类”"
+        },
+        {
+          "path": "response.couponItem.inMallStore.manualInfos.storeNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "场内店数量",
+          "demo": "20"
+        },
+        {
+          "path": "response.couponItem.inMallStore.manualInfos.storeNames",
+          "type": "String",
+          "required": "可选",
+          "description": "场内店名称（多个名称拼接的字符串）",
+          "demo": "“门店A、门店B”"
+        },
+        {
+          "path": "response.couponItem.availableItemCount",
+          "type": "OAvailableItemCount",
+          "required": "可选",
+          "description": "使用张数",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.availableItemCount.type",
+          "type": "String",
+          "required": "可选",
+          "description": "类型，NO_LIMIT/LIMIT",
+          "demo": "“LIMIT“"
+        },
+        {
+          "path": "response.couponItem.availableItemCount.count",
+          "type": "Integer",
+          "required": "可选",
+          "description": "最多可用张数",
+          "demo": "3"
+        },
+        {
+          "path": "response.couponItem.enjoyOtherDiscounts",
+          "type": "String",
+          "required": "可选",
+          "description": "是否享受店内其他优惠",
+          "demo": "\"NO\""
+        },
+        {
+          "path": "response.couponItem.reservationDetail",
+          "type": "OReservationDetail",
+          "required": "可选",
+          "description": "预约规则",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.reservationDetail.reservation",
+          "type": "String",
+          "required": "可选",
+          "description": "配置类型",
+          "demo": "“ENABLE”"
+        },
+        {
+          "path": "response.couponItem.reservationDetail.reservationMsg",
+          "type": "String",
+          "required": "可选",
+          "description": "预约信息",
+          "demo": "”与商家沟通“"
+        },
+        {
+          "path": "response.couponItem.reservationDetail.timeAhead",
+          "type": "String",
+          "required": "可选",
+          "description": "提前预约小时数",
+          "demo": "“2“"
+        },
+        {
+          "path": "response.couponItem.reservationDetail.reservationKeepRule",
+          "type": "OReservationKeepRule",
+          "required": "可选",
+          "description": "预约超时后保留规则",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.reservationDetail.reservationKeepRule.keepType",
+          "type": "String",
+          "required": "可选",
+          "description": "NO=不保留 MINUTE=保留xx分钟，HOUR=保留xx小时，CLOCK=保留至xx点",
+          "demo": "“NO”"
+        },
+        {
+          "path": "response.couponItem.reservationDetail.reservationKeepRule.keepValue",
+          "type": "String",
+          "required": "可选",
+          "description": "保留时间值（对应 keepType 的具体数值）",
+          "demo": "“12”"
+        },
+        {
+          "path": "response.couponItem.unusedTimeVerify",
+          "type": "String",
+          "required": "可选",
+          "description": "验券规则",
+          "demo": "\"ENABLE\""
+        },
+        {
+          "path": "response.couponItem.tradeType",
+          "type": "OTradeType",
+          "required": "可选",
+          "description": "交易类型",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.tradeType.type",
+          "type": "String",
+          "required": "可选",
+          "description": "类型",
+          "demo": "\"INNER\""
+        },
+        {
+          "path": "response.couponItem.tradeType.value",
+          "type": "String",
+          "required": "可选",
+          "description": "配置值",
+          "demo": "“12234”"
+        },
+        {
+          "path": "response.couponItem.tradeType.appId",
+          "type": "String",
+          "required": "可选",
+          "description": "应用ID",
+          "demo": "“123”"
+        },
+        {
+          "path": "response.couponItem.outItemId",
+          "type": "String",
+          "required": "可选",
+          "description": "外部商品ID",
+          "demo": "“123”"
+        },
+        {
+          "path": "response.couponItem.itemId2C",
+          "type": "ODiningDuration",
+          "required": "可选",
+          "description": "商品ID（C侧使用）",
+          "demo": "10193459448933"
+        },
+        {
+          "path": "response.couponItem.diningDuration",
+          "type": "ODiningDuration",
+          "required": "可选",
+          "description": "用餐时长",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.diningDuration.timeValue",
+          "type": "Integer",
+          "required": "可选",
+          "description": "时长",
+          "demo": "60"
+        },
+        {
+          "path": "response.couponItem.diningDuration.durationType",
+          "type": "String",
+          "required": "可选",
+          "description": "时长类型，NO_LIMIT(\"不限时\")，LIMIT_HOUR(\"限制小时\")，LIMIT_MINUTE(\"限制分钟\")",
+          "demo": "\"LIMIT_MINUTE\""
+        },
+        {
+          "path": "response.couponItem.userCrowd",
+          "type": "OUserCrowd",
+          "required": "可选",
+          "description": "适用人数",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.userCrowd.crowdTypes",
+          "type": "List<String>",
+          "required": "可选",
+          "description": " 人群列表，MALE(\"男性\")，FEMALE(\"女性\")，CHILDREN(\"儿童\")，SENIORS(\"老年人\")，STUDENT(\"学生\")",
+          "demo": "[\"MALE\",\"FEMALE\"]"
+        },
+        {
+          "path": "response.couponItem.userCrowd.limitType",
+          "type": "String",
+          "required": "可选",
+          "description": "限制人群类型，NO_LIMIT(\"不限人群\")，STOP_CROWD(\"限制人群\")，SUIT_CROWD(\"适用人群\")",
+          "demo": "\"NO_LIMIT\""
+        },
+        {
+          "path": "response.couponItem.userNum",
+          "type": "ONumRange",
+          "required": "可选",
+          "description": "适用人数",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.userNum.max",
+          "type": "Integer",
+          "required": "可选",
+          "description": "最大适用人数",
+          "demo": "4"
+        },
+        {
+          "path": "response.couponItem.userNum.min",
+          "type": "Integer",
+          "required": "可选",
+          "description": "最小适用人数",
+          "demo": "2"
+        },
+        {
+          "path": "response.couponItem.status",
+          "type": "String",
+          "required": "可选",
+          "description": "商品状态，ONLINE(\"上线\")，OFFLINE(\"下线\")",
+          "demo": "\"ONLINE\""
+        },
+        {
+          "path": "response.couponItem.purchaseNotes",
+          "type": "List<String>",
+          "required": "可选",
+          "description": "购买须知",
+          "demo": "[\"全部时间可以验券\"]"
+        },
+        {
+          "path": "response.couponItem.unavailableDate",
+          "type": "OUsageTime",
+          "required": "可选",
+          "description": "券不可用时间",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.unavailableDate.weekdays",
+          "type": "Integer",
+          "required": "可选",
+          "description": "周几 1~7",
+          "demo": "[1,2]"
+        },
+        {
+          "path": "response.couponItem.unavailableDate.datePeriods",
+          "type": "ODatePeriod",
+          "required": "可选",
+          "description": "日期列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.unavailableDate.datePeriods.beginTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItem.unavailableDate.datePeriods.endTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItem.unavailableDate.timePeriods",
+          "type": "OTimePeriod",
+          "required": "可选",
+          "description": "时段列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.unavailableDate.timePeriods.beginTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时间/时段",
+          "demo": "\"10:00\""
+        },
+        {
+          "path": "response.couponItem.unavailableDate.timePeriods.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时间/时段",
+          "demo": "\"22:00\""
+        },
+        {
+          "path": "response.couponItem.unavailableDate.holidays",
+          "type": "String",
+          "required": "可选",
+          "description": "NEW_YEARS_DAY(\"元旦\"),CHINESE_NEW_YEAR(\"春节\"),TOMB_SWEEPING_DAY(\"清明节\"),LABOR_DAY(\"劳动节\"),DRAGON_BOAT_FESTIVAL(\"端午节\"),MID_AUTUMN_FESTIVAL(\"中秋节\"),NATIONAL_DAY(\"国庆节\"),LANTERN_FESTIVAL(\"元宵节\"),DOUBLE_NINTH_FESTIVAL(\"重阳节\"),DONGZHI(\"冬至\"),TIBETAN_NEW_YEAR(\"藏历新年\"),WATER_FESTIVAL(\"泼水节\"),CHRISTMAS(\"圣诞节\"),CHRISTMAS_EVE(\"平安夜\"),VALENTINES_DAY(\"情人节\")",
+          "demo": "[\"NEW_YEARS_DAY\",\"CHINESE_NEW_YEAR\"]"
+        },
+        {
+          "path": "response.couponItem.availableDate",
+          "type": "OUsageTime",
+          "required": "可选",
+          "description": "券可用时间",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.availableDate.weekdays",
+          "type": "String",
+          "required": "可选",
+          "description": "周几 1~7",
+          "demo": "[1,2]"
+        },
+        {
+          "path": "response.couponItem.availableDate.datePeriods",
+          "type": "ODatePeriod",
+          "required": "可选",
+          "description": "日期列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.availableDate.datePeriods.beginTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItem.availableDate.datePeriods.endTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItem.availableDate.timePeriods",
+          "type": "OTimePeriod",
+          "required": "可选",
+          "description": "时段列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.availableDate.timePeriods.beginTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时间/时段",
+          "demo": "\"10:00\""
+        },
+        {
+          "path": "response.couponItem.availableDate.timePeriods.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时间/时段",
+          "demo": "\"22:00\""
+        },
+        {
+          "path": "response.couponItem.availableDate.holidays",
+          "type": "String",
+          "required": "可选",
+          "description": "NEW_YEARS_DAY(\"元旦\"),CHINESE_NEW_YEAR(\"春节\"),TOMB_SWEEPING_DAY(\"清明节\"),LABOR_DAY(\"劳动节\"),DRAGON_BOAT_FESTIVAL(\"端午节\"),MID_AUTUMN_FESTIVAL(\"中秋节\"),NATIONAL_DAY(\"国庆节\"),LANTERN_FESTIVAL(\"元宵节\"),DOUBLE_NINTH_FESTIVAL(\"重阳节\"),DONGZHI(\"冬至\"),TIBETAN_NEW_YEAR(\"藏历新年\"),WATER_FESTIVAL(\"泼水节\"),CHRISTMAS(\"圣诞节\"),CHRISTMAS_EVE(\"平安夜\"),VALENTINES_DAY(\"情人节\")",
+          "demo": "[\"NEW_YEARS_DAY\",\"CHINESE_NEW_YEAR\"]"
+        },
+        {
+          "path": "response.couponItem.couponPeriod",
+          "type": "OCouponPeriod",
+          "required": "可选",
+          "description": "券有效期",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.couponPeriod.periodType",
+          "type": "String",
+          "required": "可选",
+          "description": "适用周期类型:RELATIVE(\"相对时间\"),CUSTOM(\"自定义时间\")",
+          "demo": "\"RELATIVE\""
+        },
+        {
+          "path": "response.couponItem.couponPeriod.relativeDays",
+          "type": "String",
+          "required": "可选",
+          "description": "可用天数，当periodType=RELATIVE时有效",
+          "demo": "180"
+        },
+        {
+          "path": "response.couponItem.couponPeriod.beginDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间，当periodType=CUSTOM时有效",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItem.couponPeriod.endDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间，当periodType=CUSTOM时有效",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItem.saleTime",
+          "type": "OSaleTime",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.saleTime.beginDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "商品售卖的开始日期",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItem.saleTime.endDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "商品售卖的结束日期",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItem.userLimitBuy",
+          "type": "OUserLimitBuy",
+          "required": "可选",
+          "description": "用户限购数据信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.userLimitBuy.totalNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "用户可购买总数量",
+          "demo": "10"
+        },
+        {
+          "path": "response.couponItem.userLimitBuy.totalNumWithDay",
+          "type": "Integer",
+          "required": "可选",
+          "description": "用户可购买每日总数量",
+          "demo": "2"
+        },
+        {
+          "path": "response.couponItem.packageGroups",
+          "type": "List<OCouponItemPackageGroup>",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupName",
+          "type": "String",
+          "required": "可选",
+          "description": "分组名称",
+          "demo": "\"荤菜\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupRule",
+          "type": "OCouponItemPackageGroupRule",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupRule.canPickRepeat",
+          "type": "Boolean",
+          "required": "可选",
+          "description": "是否可重复选",
+          "demo": "true"
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupRule.totalItemNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "本组商品 totalItemNum 选 pickNum",
+          "demo": "10"
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupRule.pickNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "本组商品 totalItemNum 选 pickNum",
+          "demo": "5"
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems",
+          "type": "List<OCouponItemPackageGroupItem>",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute",
+          "type": "ODishAttribute",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.dishLimitInfo",
+          "type": "dishLimitInfo",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.dishLimitInfo.dishLimitValue",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品限量值",
+          "demo": "\"2\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.dishLimitInfo.dishLimitType",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品限量类型，NO_LIMIT(\"不限量\")，LIMIT_PERSON_NUM(\"限每人x份\")，LIMIT_TIME_NUM(\"限时间x分钟一次\")",
+          "demo": "\"LIMIT_PERSON_NUM\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.spec",
+          "type": "String",
+          "required": "可选",
+          "description": "规格",
+          "demo": "\"500g\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.category",
+          "type": "String",
+          "required": "可选",
+          "description": "种类",
+          "demo": "\"动物奶油\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.sizeUnit",
+          "type": "String",
+          "required": "可选",
+          "description": "size单位",
+          "demo": "\"寸\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.size",
+          "type": "String",
+          "required": "可选",
+          "description": "尺寸",
+          "demo": "\"2\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.dishAttribute.shape",
+          "type": "String",
+          "required": "可选",
+          "description": "形状",
+          "demo": "\"圆形\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.numUnit",
+          "type": "String",
+          "required": "可选",
+          "description": "数量单位",
+          "demo": "\"份\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.name",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品名称",
+          "demo": "\"红烧肉\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.imageUrl",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品图片",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.num",
+          "type": "Integer",
+          "required": "可选",
+          "description": "菜品数量",
+          "demo": "1"
+        },
+        {
+          "path": "response.couponItem.packageGroups.groupItems.price",
+          "type": "Double",
+          "required": "可选",
+          "description": "菜品单价，单位元",
+          "demo": "12.12"
+        },
+        {
+          "path": "response.couponItem.budget",
+          "type": "OCouponItemBudget",
+          "required": "可选",
+          "description": "库存信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.budget.timedBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "时段库存，NO_LIMIT(\"不限\"),LIMIT(\"限制\")",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.budget.timedBudgetMode",
+          "type": "String",
+          "required": "可选",
+          "description": "时段模式 DAY_PERIOD / WEEK_PERIOD",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.budget.periodConfigs",
+          "type": "List<OTimedBudgetPeriodConfig>",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.budget.periodConfigs.startTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时间",
+          "demo": "“11:00”"
+        },
+        {
+          "path": "response.couponItem.budget.periodConfigs.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时间",
+          "demo": "“13:00”"
+        },
+        {
+          "path": "response.couponItem.budget.periodConfigs.budget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "时段库存",
+          "demo": "30"
+        },
+        {
+          "path": "response.couponItem.budget.totalBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "总库存类型，NO_LIMIT(\"不限\"),LIMIT(\"限制\")",
+          "demo": "\"LIMIT\""
+        },
+        {
+          "path": "response.couponItem.budget.totalBudget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "总库存",
+          "demo": "10000"
+        },
+        {
+          "path": "response.couponItem.budget.dailyBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "日库存类型，NO_LIMIT(\"不限\"),LIMIT(\"限制\")",
+          "demo": "\"LIMIT\""
+        },
+        {
+          "path": "response.couponItem.budget.dailyBudget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "日库存",
+          "demo": "50"
+        },
+        {
+          "path": "response.couponItem.categoryId",
+          "type": "Long",
+          "required": "可选",
+          "description": "类目ID",
+          "demo": "10000"
+        },
+        {
+          "path": "response.couponItem.description",
+          "type": "String",
+          "required": "可选",
+          "description": "商品券描述",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItem.shopNum",
+          "type": "Long",
+          "required": "可选",
+          "description": "适用门店数量",
+          "demo": "1000"
+        },
+        {
+          "path": "response.couponItem.images",
+          "type": "List<OItemMaterial>",
+          "required": "可选",
+          "description": "图片列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItem.images.materialType",
+          "type": "String",
+          "required": "可选",
+          "description": "素材类型，HEAD_PIC(\"头图\"),DETAIL_PIC(\"详情图\"),ENV_PIC(\"环境图\"),QUALIFICATION_PIC(\"资质图\"),LIST_PIC(列表展示图),CONTENT_PIC(图文详情内容图)",
+          "demo": "\"HEAD_PIC\""
+        },
+        {
+          "path": "response.couponItem.images.materialUrl",
+          "type": "String",
+          "required": "可选",
+          "description": "图片地址",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItem.images.materialHash",
+          "type": "String",
+          "required": "可选",
+          "description": "图片Hash",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItem.images.rankWeight",
+          "type": "Integer",
+          "required": "可选",
+          "description": "图片排序",
+          "demo": "1"
+        },
+        {
+          "path": "response.couponItem.images.materialSource",
+          "type": "String",
+          "required": "可选",
+          "description": "上传方式",
+          "demo": "“”"
+        },
+        {
+          "path": "response.couponItem.salePrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "售价，单位元",
+          "demo": "99.99"
+        },
+        {
+          "path": "response.couponItem.originalPrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "原价，单位元",
+          "demo": "199.99"
+        },
+        {
+          "path": "response.couponItem.itemName",
+          "type": "String",
+          "required": "可选",
+          "description": "商品名称",
+          "demo": "\"xx人气套餐\""
+        },
+        {
+          "path": "response.couponItem.itemExtCode",
+          "type": "String",
+          "required": "可选",
+          "description": "外部系统商品code",
+          "demo": "\"ext_0001\""
+        },
+        {
+          "path": "response.couponItem.subItemType",
+          "type": "String",
+          "required": "可选",
+          "description": "商品子类型",
+          "demo": "\"MALL_CASH_VOUCHER"
+        },
+        {
+          "path": "response.couponItem.itemType",
+          "type": "String",
+          "required": "可选",
+          "description": "商品类型",
+          "demo": "\"CASH_VOUCHER\""
+        },
+        {
+          "path": "response.couponItem.itemId",
+          "type": "Long",
+          "required": "可选",
+          "description": "淘宝闪购系统商品ID",
+          "demo": "138419867141"
+        }
+      ],
+      "description": "查询到店商品详情",
+      "method": "eleme.couponProduct.queryCouponItemDetail",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "request",
+          "type": "OCouponItemDetailQueryRequest",
+          "required": "必选",
+          "description": "商品详情查询入参",
+          "demo": null
+        },
+        {
+          "path": "request.shopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "门店/商场 ID",
+          "demo": "1331525570"
+        },
+        {
+          "path": "request.chainId",
+          "type": "Long",
+          "required": "可选",
+          "description": "连锁ID",
+          "demo": "91358721"
+        },
+        {
+          "path": "request.couponItemId",
+          "type": "Long",
+          "required": "必选",
+          "description": "团券商品ID",
+          "demo": "100001275631125500"
+        }
+      ],
+      "source_file": "coupon-product-official.json"
+    },
+    {
+      "response": [
+        {
+          "path": "response",
+          "type": "OCouponItemQueryResponse",
+          "required": "可选",
+          "description": "团券列表数据",
+          "demo": "null"
+        },
+        {
+          "path": "response.total",
+          "type": "Integer",
+          "required": "可选",
+          "description": "总数",
+          "demo": "20"
+        },
+        {
+          "path": "response.couponItemList",
+          "type": "List<OCouponItem>",
+          "required": "可选",
+          "description": "商品列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.itemId2C",
+          "type": "Long",
+          "required": "可选",
+          "description": "商品ID（C侧使用）",
+          "demo": "10193459448933"
+        },
+        {
+          "path": "response.couponItemList.diningDuration",
+          "type": "ODiningDuration",
+          "required": "可选",
+          "description": "用餐时长",
+          "demo": ""
+        },
+        {
+          "path": "response.couponItemList.diningDuration.timeValue",
+          "type": "Integer",
+          "required": "可选",
+          "description": "时长",
+          "demo": "60"
+        },
+        {
+          "path": "response.couponItemList.diningDuration.durationType",
+          "type": "String",
+          "required": "可选",
+          "description": "时长类型，NO_LIMIT(\"不限时\")，LIMIT_HOUR(\"限制小时\")，LIMIT_MINUTE(\"限制分钟\")",
+          "demo": "\"LIMIT_MINUTE\""
+        },
+        {
+          "path": "response.couponItemList.userCrowd",
+          "type": "OUserCrowd",
+          "required": "可选",
+          "description": "",
+          "demo": ""
+        },
+        {
+          "path": "response.couponItemList.userCrowd.crowdTypes",
+          "type": "List<String>",
+          "required": "可选",
+          "description": "人群列表，MALE(\"男性\")，FEMALE(\"女性\")，CHILDREN(\"儿童\")，SENIORS(\"老年人\")，STUDENT(\"学生\")",
+          "demo": "[\"MALE\",\"FEMALE\"]"
+        },
+        {
+          "path": "response.couponItemList.userCrowd.limitType",
+          "type": "String",
+          "required": "可选",
+          "description": "限制人群类型，NO_LIMIT(\"不限人群\")，STOP_CROWD(\"限制人群\")，SUIT_CROWD(\"适用人群\")",
+          "demo": "\"NO_LIMIT\""
+        },
+        {
+          "path": "response.couponItemList.userNum",
+          "type": "ONumRange",
+          "required": "可选",
+          "description": "适用人数",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.userNum.max",
+          "type": "Integer",
+          "required": "可选",
+          "description": "最大适用人数",
+          "demo": "4"
+        },
+        {
+          "path": "response.couponItemList.userNum.min",
+          "type": "Integer",
+          "required": "可选",
+          "description": "最小适用人数",
+          "demo": "2"
+        },
+        {
+          "path": "response.couponItemList.status",
+          "type": "String",
+          "required": "可选",
+          "description": "商品状态，ONLINE(\"上线\")，OFFLINE(\"下线\")",
+          "demo": "\"ONLINE\""
+        },
+        {
+          "path": "response.couponItemList.categoryId",
+          "type": "Long",
+          "required": "可选",
+          "description": "类目ID",
+          "demo": "10000"
+        },
+        {
+          "path": "response.couponItemList.purchaseNotes",
+          "type": "List<String>",
+          "required": "可选",
+          "description": "购买须知",
+          "demo": "[\"全部时间可以验券\"]"
+        },
+        {
+          "path": "response.couponItemList.unavailableDate",
+          "type": "OUsageTime",
+          "required": "可选",
+          "description": "券不可用时间",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.weekdays",
+          "type": "List<Integer>",
+          "required": "可选",
+          "description": "周几 1~7",
+          "demo": "[1,2]"
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.datePeriods",
+          "type": "List<ODatePeriod>",
+          "required": "可选",
+          "description": "日期列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.datePeriods.beginTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.datePeriods.endTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.timePeriods",
+          "type": "List<OTimePeriod>",
+          "required": "可选",
+          "description": "时段列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.timePeriods.beginTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时间/时段",
+          "demo": "\"10:00\""
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.timePeriods.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时间/时段",
+          "demo": "\"22:00\""
+        },
+        {
+          "path": "response.couponItemList.unavailableDate.holidays",
+          "type": "List<String>",
+          "required": "可选",
+          "description": "NEW_YEARS_DAY(\"元旦\"),CHINESE_NEW_YEAR(\"春节\"),TOMB_SWEEPING_DAY(\"清明节\"),LABOR_DAY(\"劳动节\"),DRAGON_BOAT_FESTIVAL(\"端午节\"),MID_AUTUMN_FESTIVAL(\"中秋节\"),NATIONAL_DAY(\"国庆节\"),LANTERN_FESTIVAL(\"元宵节\"),DOUBLE_NINTH_FESTIVAL(\"重阳节\"),DONGZHI(\"冬至\"),TIBETAN_NEW_YEAR(\"藏历新年\"),WATER_FESTIVAL(\"泼水节\"),CHRISTMAS(\"圣诞节\"),CHRISTMAS_EVE(\"平安夜\"),VALENTINES_DAY(\"情人节\")",
+          "demo": "[\"NEW_YEARS_DAY\",\"CHINESE_NEW_YEAR\"]"
+        },
+        {
+          "path": "response.couponItemList.availableDate",
+          "type": "OUsageTime",
+          "required": "可选",
+          "description": "券可用时间，参考unavailableDate",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.availableDate.weekdays",
+          "type": "List<Integer>",
+          "required": "可选",
+          "description": "周几 1~7",
+          "demo": "[1,2]"
+        },
+        {
+          "path": "response.couponItemList.availableDate.datePeriods",
+          "type": "List<ODatePeriod>",
+          "required": "可选",
+          "description": "日期列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.availableDate.datePeriods.beginTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItemList.availableDate.datePeriods.endTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItemList.availableDate.timePeriods",
+          "type": "List<OTimePeriod>",
+          "required": "可选",
+          "description": "时段列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.availableDate.timePeriods.beginTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时间/时段",
+          "demo": "\"10:00\""
+        },
+        {
+          "path": "response.couponItemList.availableDate.timePeriods.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时间/时段",
+          "demo": "\"22:00\""
+        },
+        {
+          "path": "response.couponItemList.availableDate.holidays",
+          "type": "List<String>",
+          "required": "可选",
+          "description": "NEW_YEARS_DAY(\"元旦\"),CHINESE_NEW_YEAR(\"春节\"),TOMB_SWEEPING_DAY(\"清明节\"),LABOR_DAY(\"劳动节\"),DRAGON_BOAT_FESTIVAL(\"端午节\"),MID_AUTUMN_FESTIVAL(\"中秋节\"),NATIONAL_DAY(\"国庆节\"),LANTERN_FESTIVAL(\"元宵节\"),DOUBLE_NINTH_FESTIVAL(\"重阳节\"),DONGZHI(\"冬至\"),TIBETAN_NEW_YEAR(\"藏历新年\"),WATER_FESTIVAL(\"泼水节\"),CHRISTMAS(\"圣诞节\"),CHRISTMAS_EVE(\"平安夜\"),VALENTINES_DAY(\"情人节\")",
+          "demo": "[\"NEW_YEARS_DAY\",\"CHINESE_NEW_YEAR\"]"
+        },
+        {
+          "path": "response.couponItemList.couponPeriod",
+          "type": "OCouponPeriod",
+          "required": "可选",
+          "description": "券有效期",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.couponPeriod.periodType",
+          "type": "String",
+          "required": "可选",
+          "description": "适用周期类型:RELATIVE(\"相对时间\"),CUSTOM(\"自定义时间\")",
+          "demo": "\"RELATIVE\""
+        },
+        {
+          "path": "response.couponItemList.couponPeriod.relativeDays",
+          "type": "Integer",
+          "required": "可选",
+          "description": "可用天数，当periodType=RELATIVE时有效",
+          "demo": "180"
+        },
+        {
+          "path": "response.couponItemList.couponPeriod.beginDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "开始时间，当periodType=CUSTOM时有效",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItemList.couponPeriod.endDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "结束时间，当periodType=CUSTOM时有效",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItemList.saleTime",
+          "type": "OSaleTime",
+          "required": "可选",
+          "description": "售卖时间",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.saleTime.beginDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "商品售卖的开始日期",
+          "demo": "\"2025-01-01\""
+        },
+        {
+          "path": "response.couponItemList.saleTime.endDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "商品售卖的结束日期",
+          "demo": "\"2025-12-31\""
+        },
+        {
+          "path": "response.couponItemList.userLimitBuy",
+          "type": "OUserLimitBuy",
+          "required": "可选",
+          "description": "用户限购数据信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.userLimitBuy.totalNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "用户可购买总数量",
+          "demo": "10"
+        },
+        {
+          "path": "response.couponItemList.userLimitBuy.totalNumWithDay",
+          "type": "Integer",
+          "required": "可选",
+          "description": "用户可购买每日总数量",
+          "demo": "2"
+        },
+        {
+          "path": "response.couponItemList.packageGroups",
+          "type": "List<OCouponItemPackageGroup>",
+          "required": "可选",
+          "description": "菜品信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupName",
+          "type": "String",
+          "required": "可选",
+          "description": "分组名称",
+          "demo": "\"荤菜\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupRule",
+          "type": "OCouponItemPackageGroupRule",
+          "required": "可选",
+          "description": "分组规则",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupRule.canPickRepeat",
+          "type": "Boolean",
+          "required": "可选",
+          "description": "是否可重复选",
+          "demo": "true"
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupRule.totalItemNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "本组商品 totalItemNum 选 pickNum",
+          "demo": "10"
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupRule.pickNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "本组商品 totalItemNum 选 pickNum",
+          "demo": "5"
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems",
+          "type": "List<OCouponItemPackageGroupItem>",
+          "required": "可选",
+          "description": "分组商品",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute",
+          "type": "ODishAttribute",
+          "required": "可选",
+          "description": "菜品属性",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.dishLimitInfo",
+          "type": "ODishLimitInfo",
+          "required": "可选",
+          "description": "菜品限量信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.dishLimitInfo.dishLimitValue",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品限量值",
+          "demo": "\"2\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.dishLimitInfo.dishLimitType",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品限量类型，NO_LIMIT(\"不限量\")，LIMIT_PERSON_NUM(\"限每人x份\")，LIMIT_TIME_NUM(\"限时间x分钟一次\")",
+          "demo": "\"LIMIT_PERSON_NUM\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.spec",
+          "type": "String",
+          "required": "可选",
+          "description": "规格",
+          "demo": "\"500g\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.category",
+          "type": "String",
+          "required": "可选",
+          "description": "种类",
+          "demo": "\"动物奶油\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.sizeUnit",
+          "type": "String",
+          "required": "可选",
+          "description": "尺寸单位",
+          "demo": "\"寸\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.size",
+          "type": "String",
+          "required": "可选",
+          "description": "尺寸",
+          "demo": "\"2\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.dishAttribute.shape",
+          "type": "String",
+          "required": "可选",
+          "description": "形状",
+          "demo": "\"圆形\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.numUnit",
+          "type": "String",
+          "required": "可选",
+          "description": "数量单位",
+          "demo": "\"份\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.name",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品名称",
+          "demo": "\"红烧肉\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.imageUrl",
+          "type": "String",
+          "required": "可选",
+          "description": "菜品图片",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.num",
+          "type": "Integer",
+          "required": "可选",
+          "description": "菜品数量",
+          "demo": "1"
+        },
+        {
+          "path": "response.couponItemList.packageGroups.groupItems.price",
+          "type": "Double",
+          "required": "可选",
+          "description": "菜品单价，单位元",
+          "demo": "12.1"
+        },
+        {
+          "path": "response.couponItemList.budget",
+          "type": "OCouponItemBudget",
+          "required": "可选",
+          "description": "库存信息",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.timedBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "时段库存类型",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.timedBudgetMode",
+          "type": "String",
+          "required": "可选",
+          "description": "时段库存模式",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.periodConfigs",
+          "type": "OTimedBudgetPeriodConfig",
+          "required": "可选",
+          "description": "时段库存配置列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.periodConfigs.startTime",
+          "type": "String",
+          "required": "可选",
+          "description": "开始时段",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.periodConfigs.endTime",
+          "type": "String",
+          "required": "可选",
+          "description": "结束时段",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.periodConfigs.budget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "库存值",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.budget.totalBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "总库存类型，NO_LIMIT(\"不限\"),LIMIT(\"限制\")",
+          "demo": "\"LIMIT\""
+        },
+        {
+          "path": "response.couponItemList.budget.totalBudget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "总库存",
+          "demo": "10000"
+        },
+        {
+          "path": "response.couponItemList.budget.dailyBudgetType",
+          "type": "String",
+          "required": "可选",
+          "description": "日库存类型，NO_LIMIT(\"不限\"),LIMIT(\"限制\")",
+          "demo": "\"LIMIT\""
+        },
+        {
+          "path": "response.couponItemList.budget.dailyBudget",
+          "type": "Integer",
+          "required": "可选",
+          "description": "日库存",
+          "demo": "50"
+        },
+        {
+          "path": "response.couponItemList.description",
+          "type": "String",
+          "required": "可选",
+          "description": "商品券描述",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItemList.shopNum",
+          "type": "Integer",
+          "required": "可选",
+          "description": "适用门店数量",
+          "demo": "1000"
+        },
+        {
+          "path": "response.couponItemList.images",
+          "type": "List<OItemMaterial>",
+          "required": "可选",
+          "description": "图片列表",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.images.materialSource",
+          "type": "String",
+          "required": "可选",
+          "description": "图片来源",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.images.rankWeight",
+          "type": "Integer",
+          "required": "可选",
+          "description": "图片排序",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.images.materialHash",
+          "type": "String",
+          "required": "可选",
+          "description": "图片Hash",
+          "demo": null
+        },
+        {
+          "path": "response.couponItemList.images.materialType",
+          "type": "String",
+          "required": "可选",
+          "description": "素材类型，HEAD_PIC(\"头图\"),DETAIL_PIC(\"详情图\"),ENV_PIC(\"环境图\"),QUALIFICATION_PIC(\"资质图\")",
+          "demo": "\"HEAD_PIC\""
+        },
+        {
+          "path": "response.couponItemList.images.materialUrl",
+          "type": "String",
+          "required": "可选",
+          "description": "图片地址",
+          "demo": "\"\""
+        },
+        {
+          "path": "response.couponItemList.salePrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "售价，单位元",
+          "demo": "99.99"
+        },
+        {
+          "path": "response.couponItemList.originalPrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "原价，单位元",
+          "demo": "199.99"
+        },
+        {
+          "path": "response.couponItemList.itemName",
+          "type": "String",
+          "required": "可选",
+          "description": "商品名称",
+          "demo": "\"xx人气套餐\""
+        },
+        {
+          "path": "response.couponItemList.itemExtCode",
+          "type": "String",
+          "required": "可选",
+          "description": "外部系统商品code",
+          "demo": "\"ext_0001\""
+        },
+        {
+          "path": "response.couponItemList.subItemType",
+          "type": "String",
+          "required": "可选",
+          "description": "商品子类型，GENERAL(\"通用\"),CAKE(\"蛋糕\"),BUFFET(\"自助餐\"),     CASH_VOUCHER(\"代金券\")",
+          "demo": "\"BUFFET\""
+        },
+        {
+          "path": "response.couponItemList.itemType",
+          "type": "String",
+          "required": "可选",
+          "description": "商品类型,GROUP_BUY(\"团购券\"),CASH_VOUCHER(\"代金券\")",
+          "demo": "\"GROUP_BUY\""
+        },
+        {
+          "path": "response.couponItemList.itemId",
+          "type": "Long",
+          "required": "可选",
+          "description": "淘宝闪购系统商品ID",
+          "demo": "10000024243435456"
+        }
+      ],
+      "description": "DD商品分页查询接口",
+      "method": "eleme.couponProduct.queryCouponItemByPage",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "request",
+          "type": "ORelatedCouponItemQueryRequest",
+          "required": "必选",
+          "description": "根据门店ID查询被关联的券商品",
+          "demo": null
+        },
+        {
+          "path": "request.queryItemId2C",
+          "type": "Boolean",
+          "required": "可选",
+          "description": "是否查询C侧使用商品ID，默认不查询",
+          "demo": "true"
+        },
+        {
+          "path": "request.pageSize",
+          "type": "Integer",
+          "required": "必选",
+          "description": "每页大小，最大100",
+          "demo": "20"
+        },
+        {
+          "path": "request.pageIndex",
+          "type": "Integer",
+          "required": "必选",
+          "description": "分页码，默认从1开始",
+          "demo": "1"
+        },
+        {
+          "path": "request.shopId",
+          "type": "Long",
+          "required": "必选",
+          "description": "门店ID",
+          "demo": "100001"
+        },
+        {
+          "path": "request.itemId",
+          "type": "Long",
+          "required": "可选",
+          "description": "商品ID",
+          "demo": "200001"
+        }
+      ],
+      "source_file": "coupon-product-official.json"
+    },
+    {
+      "response": [
+        {
+          "path": "InStoreBillSummaryResponse",
+          "type": "InStoreBillSummaryResponse",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "InStoreBillSummaryResponse.count",
+          "type": "Integer",
+          "required": "可选",
+          "description": "总数量",
+          "demo": "10"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values",
+          "type": "List<OpenApiInStoreSummary>",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.operateShopAccountName",
+          "type": "String",
+          "required": "可选",
+          "description": "核销账号",
+          "demo": "消费者"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.shopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "店铺ID",
+          "demo": "1297227225"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.settleAccountShopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "结算入账ID",
+          "demo": "1297227225"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.billDate",
+          "type": "Long",
+          "required": "可选",
+          "description": "账单日期",
+          "demo": "1756656000000"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.settleDate",
+          "type": "Long",
+          "required": "可选",
+          "description": "结算日期",
+          "demo": "1756656000000"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.settleStatus",
+          "type": "String",
+          "required": "可选",
+          "description": "TO_BE_SETTLED - 待结算, SETTLE_SUCCESS - 结算成功",
+          "demo": "TO_BE_SETTLED"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.totalAmount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "账单日期天结算金额加和",
+          "demo": "3.14"
+        },
+        {
+          "path": "InStoreBillSummaryResponse.values.billCount",
+          "type": "Long",
+          "required": "可选",
+          "description": "账单日期对应的账单数量",
+          "demo": "50"
+        }
+      ],
+      "description": "分页查询到店账单的日汇总信息",
+      "method": "eleme.couponBill.pageQueryInStoreSummaryInfo",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "pageQuery",
+          "type": "OpenapiInStoreBillPageQueryRequest",
+          "required": "必选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "pageQuery.endBillDate",
+          "type": "Date",
+          "required": "必选",
+          "description": "账单日期结束时间,时间戳 毫秒",
+          "demo": "1757001600000"
+        },
+        {
+          "path": "pageQuery.beginBillDate",
+          "type": "Date",
+          "required": "必选",
+          "description": "账单日期开始时间,时间戳 毫秒",
+          "demo": "1756656000000"
+        },
+        {
+          "path": "pageQuery.page",
+          "type": "Page",
+          "required": "必选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "pageQuery.page.pageSize",
+          "type": "Integer",
+          "required": "必选",
+          "description": "每页数量，最大200",
+          "demo": "50"
+        },
+        {
+          "path": "pageQuery.page.pageNo",
+          "type": "Integer",
+          "required": "必选",
+          "description": "Integer 页码，从1开始",
+          "demo": "1"
+        },
+        {
+          "path": "pageQuery.shopId",
+          "type": "Long",
+          "required": "必选",
+          "description": "店铺ID",
+          "demo": "1297227225"
+        }
+      ],
+      "source_file": "eleme.couponBill.json"
+    },
+    {
+      "response": [
+        {
+          "path": "response",
+          "type": "InStoreBillsResponse",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.values",
+          "type": "List<OpenApiInStoreBill>",
+          "required": "可选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "response.values.remark",
+          "type": "String",
+          "required": "可选",
+          "description": "到店备注",
+          "demo": "核销次卡：第 1 次/共 3 次"
+        },
+        {
+          "path": "response.values.operateShopAccountName",
+          "type": "String",
+          "required": "可选",
+          "description": "核销账号",
+          "demo": "消费者"
+        },
+        {
+          "path": "response.values.orderSubTypeSubdivision",
+          "type": "String",
+          "required": "可选",
+          "description": "订单子类型细分, orderSubType下一级描述",
+          "demo": "商户返佣"
+        },
+        {
+          "path": "response.values.settlementReason",
+          "type": "String",
+          "required": "可选",
+          "description": "结算事由",
+          "demo": "平台返佣"
+        },
+        {
+          "path": "response.values.remark",
+          "type": "String",
+          "required": "可选",
+          "description": "备注",
+          "demo": "这是备注"
+        },
+        {
+          "path": "response.values.shopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "店铺ID",
+          "demo": null
+        },
+        {
+          "path": "response.values.shopName",
+          "type": "String",
+          "required": "可选",
+          "description": "门店名称",
+          "demo": null
+        },
+        {
+          "path": "response.values.settleAccountShopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "结算入账ID",
+          "demo": null
+        },
+        {
+          "path": "response.values.itemId",
+          "type": "Long",
+          "required": "可选",
+          "description": "商品ID",
+          "demo": null
+        },
+        {
+          "path": "response.values.itemName",
+          "type": "String",
+          "required": "可选",
+          "description": "商品名称",
+          "demo": null
+        },
+        {
+          "path": "response.values.itemType",
+          "type": "String",
+          "required": "可选",
+          "description": "商品类型, CASH_VOUCHER- 卡券, GROUP_BUY - 团购券",
+          "demo": "CASH_VOUCHER"
+        },
+        {
+          "path": "response.values.ticketCode",
+          "type": "String",
+          "required": "可选",
+          "description": "券码",
+          "demo": null
+        },
+        {
+          "path": "response.values.orderSubType",
+          "type": "String",
+          "required": "可选",
+          "description": "订单子类型, IN_STORE_TICKET_SETTLE - 结算, IN_STORE_TICKET_REFUND - 退结算",
+          "demo": "IN_STORE_TICKET_SETTLE"
+        },
+        {
+          "path": "response.values.alscOrderNo",
+          "type": "Long",
+          "required": "可选",
+          "description": "订单号",
+          "demo": null
+        },
+        {
+          "path": "response.values.billDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "账单日期",
+          "demo": null
+        },
+        {
+          "path": "response.values.settleDate",
+          "type": "Date",
+          "required": "可选",
+          "description": "结算日期",
+          "demo": null
+        },
+        {
+          "path": "response.values.useTransId",
+          "type": "Long",
+          "required": "可选",
+          "description": "核销流水号",
+          "demo": null
+        },
+        {
+          "path": "response.values.placeOrderTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "下单时间 - 正向单有值",
+          "demo": null
+        },
+        {
+          "path": "response.values.useTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "消费时间 - 正向单有值",
+          "demo": null
+        },
+        {
+          "path": "response.values.reverseTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "撤销时间 - 逆向单有值",
+          "demo": null
+        },
+        {
+          "path": "response.values.refundTime",
+          "type": "Date",
+          "required": "可选",
+          "description": "退款时间 - 逆向单有值",
+          "demo": null
+        },
+        {
+          "path": "response.values.salePrice",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "售价",
+          "demo": "40"
+        },
+        {
+          "path": "response.values.settleAmount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "结算金额",
+          "demo": "47"
+        },
+        {
+          "path": "response.values.buyerAmount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "用户支付金额",
+          "demo": "50"
+        },
+        {
+          "path": "response.values.technologyServiceFeeAmount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "信息技术服务费（抽佣）",
+          "demo": "-1"
+        },
+        {
+          "path": "response.values.technologyServiceFeeDiscount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "信息技术服务费（抽佣）折扣系数, 90表示90%",
+          "demo": "90"
+        },
+        {
+          "path": "response.values.technologyServiceFeeRate",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "信息技术服务费率（抽佣）, 1表示1%",
+          "demo": "1"
+        },
+        {
+          "path": "response.values.payServiceFeeAmount",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "支付技术服务费",
+          "demo": "-0.6"
+        },
+        {
+          "path": "response.values.payServiceFeeRate",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "支付技术服务费率,1 表示1%",
+          "demo": "1"
+        },
+        {
+          "path": "response.values.merchantCampSubsidy",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "商家活动补贴",
+          "demo": "-0.5"
+        },
+        {
+          "path": "response.values.merchantVoucherSubsidy",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "商家代金券补贴",
+          "demo": "-0.5"
+        },
+        {
+          "path": "response.values.platformCampSubsidy",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "平台活动补贴",
+          "demo": "0.5"
+        },
+        {
+          "path": "response.values.platformVoucherSubsidy",
+          "type": "BigDecimal",
+          "required": "可选",
+          "description": "平台代金券补贴",
+          "demo": "0.5"
+        },
+        {
+          "path": "response.count",
+          "type": "Integer",
+          "required": "可选",
+          "description": "总条数",
+          "demo": "100"
+        }
+      ],
+      "description": "根据店铺ID和账期范围分页查询账单信息",
+      "method": "eleme.couponBill.pageQueryInStoreBill",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "pageQuery",
+          "type": "OpenapiInStoreBillPageQueryRequest",
+          "required": "必选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "pageQuery.page",
+          "type": "Page",
+          "required": "必选",
+          "description": null,
+          "demo": null
+        },
+        {
+          "path": "pageQuery.page.pageSize",
+          "type": "Integer",
+          "required": "必选",
+          "description": "每页数量",
+          "demo": "10"
+        },
+        {
+          "path": "pageQuery.page.pageNo",
+          "type": "Integer",
+          "required": "必选",
+          "description": "页码，从1开始|必选|1",
+          "demo": "1"
+        },
+        {
+          "path": "pageQuery.endBillDate",
+          "type": "Date",
+          "required": "必选",
+          "description": "账单日期结束时间,时间戳 - 毫秒",
+          "demo": "1756656000000"
+        },
+        {
+          "path": "pageQuery.beginBillDate",
+          "type": "Date",
+          "required": "必选",
+          "description": "账单日期开始时间,时间戳 - 毫秒",
+          "demo": "1756137600000"
+        },
+        {
+          "path": "pageQuery.shopId",
+          "type": "long",
+          "required": "必选",
+          "description": "店铺ID",
+          "demo": "1297227225"
+        }
+      ],
+      "source_file": "eleme.couponBill.json"
+    },
+    {
+      "response": [
+        {
+          "path": "result",
+          "type": "DaodianTicketQueryOpenApiResult",
+          "required": "可选",
+          "description": "到店券查询结果",
+          "demo": null
+        },
+        {
+          "path": "result.itemId",
+          "type": "long",
+          "required": "可选",
+          "description": "券商品ID",
+          "demo": null
+        },
+        {
+          "path": "result.itemName",
+          "type": "String",
+          "required": "可选",
+          "description": "券商品名称",
+          "demo": null
+        },
+        {
+          "path": "result.itemType",
+          "type": "String",
+          "required": "可选",
+          "description": "券商品类型",
+          "demo": "券商品类型 COMBO - 套餐券 CASH - 代金券"
+        },
+        {
+          "path": "result.ticketCode",
+          "type": "String",
+          "required": "可选",
+          "description": "券码",
+          "demo": null
+        },
+        {
+          "path": "result.status",
+          "type": "String",
+          "required": "可选",
+          "description": "券状态",
+          "demo": "/**      * 未知, 为上游业务无须理解的状态, 如果出现, 请联系owner排查      */     UNKNOWN(\"未知\"),      /**      * 待使用      */     AVAILABLE(\"待使用\"),      /**      * 已使用      */     USED(\"已使用\"),      /**      * 已作废      */     INVALID(\"已作废\");"
+        },
+        {
+          "path": "result.totalAmount",
+          "type": "Double",
+          "required": "可选",
+          "description": "券面额，单位：元",
+          "demo": null
+        },
+        {
+          "path": "result.totalPrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "券价格，单位：元",
+          "demo": null
+        },
+        {
+          "path": "result.userBuyPrice",
+          "type": "Double",
+          "required": "可选",
+          "description": "用户购券价格，单位：元",
+          "demo": null
+        },
+        {
+          "path": "result.merchantAmount",
+          "type": "Double",
+          "required": "可选",
+          "description": "商家补贴金额，单位：元",
+          "demo": null
+        }
+      ],
+      "description": "到店卡券查询",
+      "method": "eleme.couponFulfill.query",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "request",
+          "type": "DaodianTicketQueryOpenApiRequest",
+          "required": "必选",
+          "description": "到店券查询请求",
+          "demo": null
+        },
+        {
+          "path": "request.requestId",
+          "type": "String",
+          "required": "必选",
+          "description": "请求ID",
+          "demo": null
+        },
+        {
+          "path": "request.ticketCode",
+          "type": "String",
+          "required": "必选",
+          "description": "券码",
+          "demo": null
+        },
+        {
+          "path": "request.shopId",
+          "type": "String",
+          "required": "必选",
+          "description": "店铺ID",
+          "demo": null
+        }
+      ],
+      "source_file": "eleme.couponFulfill.json"
+    },
+    {
+      "response": [
+        {
+          "path": "response",
+          "type": "DDShopInfoResponse",
+          "required": "可选",
+          "description": "响应",
+          "demo": null
+        },
+        {
+          "path": "response.shopId",
+          "type": "Long",
+          "required": "可选",
+          "description": "门店id",
+          "demo": "1"
+        },
+        {
+          "path": "response.outShopNo",
+          "type": "String",
+          "required": "可选",
+          "description": "店铺外部Id",
+          "demo": "AAA"
+        },
+        {
+          "path": "response.shopName",
+          "type": "String",
+          "required": "可选",
+          "description": "门店名称",
+          "demo": "一个测试门店名称"
+        },
+        {
+          "path": "response.busyLevel",
+          "type": "String",
+          "required": "可选",
+          "description": "店铺营业状态。值为\"营业中\"或者\"已关闭\"",
+          "demo": "营业中"
+        },
+        {
+          "path": "response.mobile",
+          "type": "String",
+          "required": "可选",
+          "description": "店铺电话",
+          "demo": "18888888888"
+        },
+        {
+          "path": "response.shopAddress",
+          "type": "String",
+          "required": "可选",
+          "description": "门店的地址",
+          "demo": "测试路测试街01号"
+        },
+        {
+          "path": "response.latitude",
+          "type": "double",
+          "required": "可选",
+          "description": "纬度",
+          "demo": "0"
+        },
+        {
+          "path": "response.longitude",
+          "type": "double",
+          "required": "可选",
+          "description": "经度",
+          "demo": "0"
+        },
+        {
+          "path": "response.provinceId",
+          "type": "int",
+          "required": "可选",
+          "description": "省id",
+          "demo": "10009"
+        },
+        {
+          "path": "response.provinceName",
+          "type": "String",
+          "required": "可选",
+          "description": "省名称",
+          "demo": "上海"
+        },
+        {
+          "path": "response.cityId",
+          "type": "int",
+          "required": "可选",
+          "description": "市id",
+          "demo": "1"
+        },
+        {
+          "path": "response.cityName",
+          "type": "String",
+          "required": "可选",
+          "description": "市名称",
+          "demo": "上海"
+        },
+        {
+          "path": "response.districtId",
+          "type": "int",
+          "required": "可选",
+          "description": "区id",
+          "demo": "5258"
+        },
+        {
+          "path": "response.districtName",
+          "type": "String",
+          "required": "可选",
+          "description": "区名称",
+          "demo": "杨浦区"
+        }
+      ],
+      "description": "获取到店门店信息",
+      "method": "eleme.couponShop.getShop",
+      "errors": null,
+      "parameters": [
+        {
+          "path": "request",
+          "type": "DDShopQueryRequest",
+          "required": "必选",
+          "description": "请求",
+          "demo": null
+        },
+        {
+          "path": "request.shopId",
+          "type": "Long",
+          "required": "必选",
+          "description": "门店id",
+          "demo": "1"
+        }
+      ],
+      "source_file": "eleme.couponShop.json"
+    }
+  ],
+  "contract_version": "2026-11-17.t1",
+  "derived_from_official": true
+}

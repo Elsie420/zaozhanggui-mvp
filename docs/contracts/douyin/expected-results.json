@@ -1,0 +1,47 @@
+{
+  "format": "internal_assertions_not_official_api",
+  "business_date": "2026-11-15",
+  "source_environment": "LOCAL_MOCK",
+  "raw_order_count": 8,
+  "paid_order_count": 6,
+  "paid_sales_fen": 31600,
+  "average_paid_order_amount_yuan": "52.67",
+  "paid_certificate_quantity": 7,
+  "effective_verification_count": 3,
+  "effective_verification_amount_fen": 21400,
+  "cancelled_verification_count": 1,
+  "successful_after_sale_order_count": 2,
+  "pending_after_sale_order_count_in_creation_window": 1,
+  "refund_amount": {
+    "value": null,
+    "quality": "NOT_IN_SCOPE"
+  },
+  "settled_income": {
+    "value": null,
+    "quality": "NOT_IN_SCOPE"
+  },
+  "net_profit": {
+    "value": null,
+    "quality": "NOT_IN_SCOPE"
+  },
+  "operating_change_alert": false,
+  "operating_change_alert_reason": "Both days require at least 20 complete paid orders.",
+  "proposals": [
+    {
+      "product_id": "900000000000201",
+      "reference_price_fen": 3800,
+      "total_cost_fen": 2200,
+      "current_food_packaging_margin_percent": "42.11",
+      "target_margin_percent": "45.00",
+      "minimum_price_fen": 4000,
+      "recommended_price_fen": 4000,
+      "resulting_food_packaging_margin_percent": "45.00"
+    }
+  ],
+  "no_price_change_product_ids": [
+    "900000000000202"
+  ],
+  "platform_write_count": 0,
+  "merchant_price_source": "EXAMPLE_OWNER_INPUT",
+  "refund_date_basis": "request_filter_with_no_boundary_ambiguous_fixture_record"
+}

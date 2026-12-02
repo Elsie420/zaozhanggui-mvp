@@ -1,0 +1,185 @@
+{
+  "bills": [
+    {
+      "params": {
+        "pageQuery": {
+          "endBillDate": 1794758399999,
+          "page": {
+            "pageNo": 1,
+            "pageSize": 2
+          },
+          "shopId": 1331525570,
+          "beginBillDate": 1794672000000
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "count": 3,
+          "values": [
+            {
+              "orderSubType": "IN_STORE_TICKET_SETTLE",
+              "useTime": 1794715200000,
+              "buyerAmount": "38.00",
+              "settleAmount": "37.40",
+              "useTransId": 830001,
+              "salePrice": "39.80",
+              "remark": "SHOULD-NOT-LEAK",
+              "ticketCode": "MOCK-TICKET-001",
+              "billDate": 1794672000000,
+              "operateShopAccountName": "演示验券员",
+              "shopId": 1331525570
+            },
+            {
+              "shopId": 1331525570,
+              "billDate": 1794672000000,
+              "useTime": 1794628800000,
+              "orderSubType": "IN_STORE_TICKET_SETTLE",
+              "ticketCode": "MOCK-TICKET-002",
+              "useTransId": 830002,
+              "buyerAmount": "88.00"
+            }
+          ]
+        },
+        "id": "SYNTHETIC"
+      }
+    },
+    {
+      "params": {
+        "pageQuery": {
+          "endBillDate": 1794758399999,
+          "page": {
+            "pageNo": 2,
+            "pageSize": 2
+          },
+          "shopId": 1331525570,
+          "beginBillDate": 1794672000000
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "count": 3,
+          "values": [
+            {
+              "refundTime": 1794722000000,
+              "shopId": 1331525570,
+              "billDate": 1794672000000,
+              "settleAmount": "-84.00",
+              "orderSubType": "IN_STORE_TICKET_REFUND",
+              "ticketCode": "MOCK-TICKET-002",
+              "useTransId": 830002
+            }
+          ]
+        },
+        "id": "SYNTHETIC"
+      }
+    }
+  ],
+  "synthetic": true,
+  "products": [
+    {
+      "params": {
+        "request": {
+          "pageSize": 2,
+          "shopId": 1331525570,
+          "pageIndex": 1
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "couponItemList": [
+            {
+              "itemName": "单人招牌饭套餐",
+              "packageGroups": [
+                {
+                  "groupRule": {
+                    "canPickRepeat": false,
+                    "pickNum": 1,
+                    "totalItemNum": 1
+                  },
+                  "groupName": "主食",
+                  "groupItems": [
+                    {
+                      "numUnit": "份",
+                      "price": 39.8,
+                      "name": "招牌饭",
+                      "num": 1
+                    }
+                  ]
+                }
+              ],
+              "subItemType": "GENERAL",
+              "salePrice": 39.8,
+              "itemType": "GROUP_BUY",
+              "status": "ONLINE",
+              "itemId": 920001
+            },
+            {
+              "itemName": "双人可选套餐",
+              "packageGroups": [
+                {
+                  "groupRule": {
+                    "canPickRepeat": false,
+                    "pickNum": 1,
+                    "totalItemNum": 2
+                  },
+                  "groupName": "饮品二选一",
+                  "groupItems": [
+                    {
+                      "numUnit": "杯",
+                      "price": 8,
+                      "name": "酸梅汤",
+                      "num": 1
+                    },
+                    {
+                      "numUnit": "杯",
+                      "price": 8,
+                      "name": "柠檬水",
+                      "num": 1
+                    }
+                  ]
+                }
+              ],
+              "subItemType": "GENERAL",
+              "salePrice": 88,
+              "itemType": "GROUP_BUY",
+              "status": "ONLINE",
+              "itemId": 920002
+            }
+          ],
+          "total": 3
+        },
+        "id": "SYNTHETIC"
+      }
+    },
+    {
+      "params": {
+        "request": {
+          "pageSize": 2,
+          "shopId": 1331525570,
+          "pageIndex": 2
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "couponItemList": [
+            {
+              "itemName": "到店代金券",
+              "packageGroups": [],
+              "subItemType": "CASH_VOUCHER",
+              "salePrice": 45,
+              "itemType": "CASH_VOUCHER",
+              "status": "OFFLINE",
+              "itemId": 920003
+            }
+          ],
+          "total": 3
+        },
+        "id": "SYNTHETIC"
+      }
+    }
+  ]
+}

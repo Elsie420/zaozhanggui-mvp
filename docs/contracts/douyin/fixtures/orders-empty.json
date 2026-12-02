@@ -1,0 +1,20 @@
+{
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "page": {
+      "page_num": 1,
+      "page_size": 100,
+      "total": 0
+    },
+    "orders": []
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0013",
+    "now": 1794789000
+  }
+}

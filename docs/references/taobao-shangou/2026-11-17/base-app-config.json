@@ -1,0 +1,6 @@
+{
+  "name": "nest-fe-base-child",
+  "basename": "base,manager/common",
+  "pages": [{"name":"nest-fe-base-child","title":"餐饮服务商平台","path":"","meta":"","url":["//g.alicdn.com/eleme-napos.frontend/nest-fe-base-child/1.69.0-prod/js/index.js","//g.alicdn.com/eleme-napos.frontend/nest-fe-base-child/1.69.0-prod/css/index.css"],"routesPremission":[{"path":["/api-modify-task","/api-modify-task-detail"],"permission":"AF_VIEW_JKGXZRW"}]}],
+  "version": "1.69.0-prod"
+}

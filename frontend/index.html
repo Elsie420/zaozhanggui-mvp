@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#254c3d" />
+    <meta name="description" content="到店经营台：汇总餐饮到店业务的多平台销售、退款、核销、投放与费用数据，核算套餐成本与收益。" />
+    <title>到店经营台 · 多平台经营分析</title>
+    <script>
+      // 在样式加载前套用已保存的配色，避免刷新时先闪一下默认绿。
+      (function () {
+        try {
+          var preference = JSON.parse(localStorage.getItem('zaozhanggui.theme.v1') || 'null');
+          if (!preference) return;
+          var mode = preference.mode;
+          if (mode !== 'green' && mode !== 'warm' && mode !== 'custom') return;
+          var root = document.documentElement;
+          var base = preference.customBase === 'warm' ? 'warm' : 'green';
+          var color = typeof preference.customColor === 'string' && /^#[0-9a-f]{6}$/i.test(preference.customColor) ? preference.customColor : '#ead7bd';
+          root.dataset.theme = mode === 'custom' ? base : mode;
+          root.dataset.canvas = mode === 'custom' ? 'custom' : 'preset';
+          root.style.setProperty('--custom-canvas-color', color);
+        } catch (error) { /* 读取失败时保持默认配色 */ }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

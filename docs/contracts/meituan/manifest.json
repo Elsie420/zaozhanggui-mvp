@@ -1,0 +1,25 @@
+{
+  "contract_version": "2026-11-17.m1",
+  "synthetic": true,
+  "platform": "MEITUAN_CATERING",
+  "business_id": 1,
+  "source_environment": "LOCAL_MOCK",
+  "business_date": "2026-11-15",
+  "as_of": "2026-11-16T08:30:00+08:00",
+  "currency": "CNY",
+  "timezone": "Asia/Shanghai",
+  "mock_account_id": "MOCK-MT-ACCOUNT-001",
+  "mock_poi_id": "MOCK-MT-POI-001",
+  "binding_note": "Local fixture scope only; not official biz parameters or a claim of verified live authorization.",
+  "official_source_manifest": "../../references/meituan/2026-11-17/manifest.json",
+  "scenarios": {"normal": "fixtures/normal.json", "empty-store": "fixtures/empty-store.json"},
+  "capabilities": {
+    "products": "COMPLETE_MOCK",
+    "observed_verification_count": "PARTIAL",
+    "verification_amount": "UNAVAILABLE",
+    "paid_orders": "UNAVAILABLE",
+    "successful_after_sales": "UNAVAILABLE",
+    "live_ready": false
+  },
+  "expected": {"normal": {"products": 3, "observed_verifications": 2}, "empty-store": {"products": 0, "observed_verifications": 0}}
+}

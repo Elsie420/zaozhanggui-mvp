@@ -1,0 +1,26 @@
+{
+  "retrieved_at": "2026-11-17T10:52:56.0215626Z",
+  "kind": "official-public-api-document",
+  "sources": [
+    {
+      "url": "https://developer.meituan.com/api/v1/doc/content?docKey=tuangou-ng-coupon-querySetMealListV1",
+      "sha256": "1719017395bdbf7d880c6b937cbb5dd7a015d6b22beb90b076d72757c172128d",
+      "file": "query-set-meal.json"
+    },
+    {
+      "url": "https://developer.meituan.com/api/v1/doc/content?docKey=tuangou-coupon-queryListByDate",
+      "sha256": "f02ee93c0e79efa70c876dc4627c872ec0b8b75e3c29be8cbf293e2b37f76d88",
+      "file": "query-verifications.json"
+    },
+    {
+      "url": "https://developer.meituan.com/api/v1/doc/content?docKey=tuangou-coupon-queryTradeDetail",
+      "sha256": "ec24266391e56ad1ef5928af5fb7d48d7371f9b16e073d6c355ab336d2f29905",
+      "file": "query-trade-detail.json"
+    },
+    {
+      "url": "https://developer.meituan.com/api/v1/doc/content?docKey=tuangou-ng-coupon-getCouponPriceInfo",
+      "sha256": "32086bc33f9530e9e782f1f1c74b4970dd2696e26c6d5d6600a2722b43b102c1",
+      "file": "query-coupon-price.json"
+    }
+  ]
+}

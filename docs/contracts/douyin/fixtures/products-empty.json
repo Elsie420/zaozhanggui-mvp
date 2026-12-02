@@ -1,0 +1,21 @@
+{
+  "BaseResp": {
+    "StatusCode": 0,
+    "StatusMessage": ""
+  },
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "has_more": false,
+    "next_cursor": "",
+    "products": []
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0015",
+    "now": 1794789000
+  }
+}

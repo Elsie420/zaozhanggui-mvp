@@ -1,0 +1,18 @@
+.merchant-model-settings { min-width: 0; }
+.merchant-model-settings .section-heading { align-items: flex-start; margin-bottom: 8px; }
+.merchant-model-settings h2 { font-size: 18px; margin: 0 0 6px; }
+.merchant-model-settings .section-heading p { max-width: 640px; margin: 0; line-height: 1.6; }
+.merchant-model-row { padding: 20px 0; border-top: 1px solid var(--border, #d8dde3); }
+.merchant-model-title { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.merchant-model-title h3 { margin: 0; font-size: 15px; }
+.merchant-model-fields { display: grid; grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.7fr) minmax(150px, 1.2fr) minmax(160px, 1.3fr); gap: 14px; padding: 0; border: 0; min-width: 0; }
+.merchant-model-fields label:not(.checkbox-label) { display: flex; flex-direction: column; gap: 7px; font-size: 13px; min-width: 0; }
+.merchant-model-fields input:not([type=checkbox]), .merchant-model-fields select { width: 100%; min-width: 0; min-height: 40px; box-sizing: border-box; }
+.merchant-model-enable { grid-column: 1 / -1; font-size: 13px; }
+.merchant-model-local { display: flex; flex-direction: column; gap: 8px; justify-content: end; overflow-wrap: anywhere; }
+.merchant-model-actions { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+.merchant-model-actions .button { min-height: 36px; }
+.merchant-model-delete { margin-left: auto; width: 38px; padding: 8px; }
+.merchant-model-result { font-size: 13px; margin: 10px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .merchant-model-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .merchant-model-fields { grid-template-columns: minmax(0, 1fr); } .merchant-model-row { padding: 18px 0; } }

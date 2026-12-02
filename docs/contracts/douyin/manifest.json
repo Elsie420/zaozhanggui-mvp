@@ -1,0 +1,586 @@
+{
+  "fixture_version": "2026-11-16.m1",
+  "source_environment": "LOCAL_MOCK",
+  "business_date": "2026-11-15",
+  "as_of": "2026-11-16T08:30:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "mock_account_id": "900000000000001",
+  "mock_poi_id": "900000000000101",
+  "matching_rules": {
+    "exact": [
+      "method",
+      "path",
+      "query"
+    ],
+    "request_headers": "MockTransport supplies isolated dummy authentication; never use real secrets.",
+    "response_http_status": "Cases with a response_file return the declared status and exact official-format JSON.",
+    "transport_errors": "Cases with transport_error have no HTTP status or response body.",
+    "filter_boundaries": "Internal business window is half-open; local fixtures are not a claim about upstream inclusive bounds.",
+    "validation": "Query parameters are structured here before URL serialization; pagination tokens remain opaque."
+  },
+  "cases": [
+    {
+      "id": "shops-success",
+      "scenario": "normal",
+      "endpoint": "shops",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/shop/poi/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page": 1,
+          "size": 50
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/shops-success.json",
+      "expected": {
+        "connection_range": "single_store_independent_account",
+        "note": "Synthetic identity only. Does not prove real account topology."
+      }
+    },
+    {
+      "id": "products-page-1",
+      "scenario": "normal",
+      "endpoint": "products",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/goods/product/online/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "goods_query_type": 3,
+          "count": 1
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/products-page-1.json",
+      "expected": {
+        "next_request": "products-page-2"
+      }
+    },
+    {
+      "id": "products-page-2",
+      "scenario": "normal",
+      "endpoint": "products",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/goods/product/online/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "goods_query_type": 3,
+          "count": 1,
+          "cursor": "mock-goods-next"
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/products-page-2.json",
+      "expected": {
+        "pagination_done": true,
+        "missing_sku_is_not_zero_price": true
+      }
+    },
+    {
+      "id": "orders-page-1",
+      "scenario": "normal",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 3,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-page-1.json",
+      "expected": {
+        "next_request": "orders-page-2"
+      }
+    },
+    {
+      "id": "orders-page-2",
+      "scenario": "normal",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 2,
+          "page_size": 3,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-page-2.json",
+      "expected": {
+        "next_request": "orders-page-3"
+      }
+    },
+    {
+      "id": "orders-page-3",
+      "scenario": "normal",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 3,
+          "page_size": 3,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-page-3.json",
+      "expected": {
+        "pagination_done": true
+      }
+    },
+    {
+      "id": "verifications-page-1",
+      "scenario": "normal",
+      "endpoint": "verifications",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/fulfilment/certificate/verify_record/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "cursor": "0",
+          "size": 2,
+          "start_time": 1794672000,
+          "end_time": 1794758400,
+          "poi_ids": [
+            "900000000000101"
+          ]
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/verifications-page-1.json",
+      "expected": {
+        "next_request": "verifications-page-2"
+      }
+    },
+    {
+      "id": "verifications-page-2",
+      "scenario": "normal",
+      "endpoint": "verifications",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/fulfilment/certificate/verify_record/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "cursor": "mock-verify-2",
+          "size": 2,
+          "start_time": 1794672000,
+          "end_time": 1794758400,
+          "poi_ids": [
+            "900000000000101"
+          ]
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/verifications-page-2.json",
+      "expected": {
+        "next_request": "verifications-page-3"
+      }
+    },
+    {
+      "id": "verifications-page-3",
+      "scenario": "normal",
+      "endpoint": "verifications",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/fulfilment/certificate/verify_record/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "cursor": "mock-verify-4",
+          "size": 2,
+          "start_time": 1794672000,
+          "end_time": 1794758400,
+          "poi_ids": [
+            "900000000000101"
+          ]
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/verifications-page-3.json",
+      "expected": {
+        "pagination_done": true
+      }
+    },
+    {
+      "id": "refunds-success-page-1",
+      "scenario": "normal",
+      "endpoint": "refunds",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/akte/after_sale/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_size": 1,
+          "cursor": "0",
+          "refund_status": 50,
+          "refund_done_start_time": 1794672000,
+          "refund_done_end_time": 1794758400
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/refunds-success-page-1.json",
+      "expected": {
+        "next_request": "refunds-success-page-2",
+        "date_basis": "request_refund_done_window",
+        "boundary_ambiguous": false
+      }
+    },
+    {
+      "id": "refunds-success-page-2",
+      "scenario": "normal",
+      "endpoint": "refunds",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/akte/after_sale/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_size": 1,
+          "cursor": "mock-refund-next",
+          "refund_status": 50,
+          "refund_done_start_time": 1794672000,
+          "refund_done_end_time": 1794758400
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/refunds-success-page-2.json",
+      "expected": {
+        "pagination_done": true,
+        "date_basis": "request_refund_done_window",
+        "boundary_ambiguous": false
+      }
+    },
+    {
+      "id": "refunds-processing",
+      "scenario": "normal-processing",
+      "endpoint": "refunds",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/akte/after_sale/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_size": 100,
+          "cursor": "0",
+          "refund_status": 10,
+          "create_order_start_time": 1794672000,
+          "create_order_end_time": 1794758400
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/refunds-processing.json",
+      "expected": {
+        "success_count": 0,
+        "pending_count_in_window": 1
+      }
+    },
+    {
+      "id": "orders-empty",
+      "scenario": "empty-store",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-empty.json",
+      "expected": {
+        "paid_order_count": 0,
+        "sales_fen": 0,
+        "quality": "COMPLETE"
+      }
+    },
+    {
+      "id": "shops-empty",
+      "scenario": "empty-scope",
+      "endpoint": "shops",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/shop/poi/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page": 1,
+          "size": 50
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/shops-empty.json",
+      "expected": {
+        "not_sufficient_for_ready": true
+      }
+    },
+    {
+      "id": "products-empty",
+      "scenario": "empty-store",
+      "endpoint": "products",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/goods/product/online/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "goods_query_type": 3,
+          "count": 50
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/products-empty.json",
+      "expected": {
+        "pagination_done": true
+      }
+    },
+    {
+      "id": "verifications-empty",
+      "scenario": "empty-store",
+      "endpoint": "verifications",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/fulfilment/certificate/verify_record/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "cursor": "0",
+          "size": 20,
+          "start_time": 1794672000,
+          "end_time": 1794758400,
+          "poi_ids": [
+            "900000000000101"
+          ]
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/verifications-empty.json",
+      "expected": {
+        "effective_count": 0,
+        "amount_fen": 0,
+        "quality": "COMPLETE"
+      }
+    },
+    {
+      "id": "refunds-empty",
+      "scenario": "empty-store",
+      "endpoint": "refunds",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/akte/after_sale/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_size": 100,
+          "cursor": "0",
+          "refund_status": 50,
+          "refund_done_start_time": 1794672000,
+          "refund_done_end_time": 1794758400
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/refunds-empty.json",
+      "expected": {
+        "success_count": 0,
+        "quality": "COMPLETE"
+      }
+    },
+    {
+      "id": "orders-missing-pay-amount",
+      "scenario": "missing-optional-field",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-missing-pay-amount.json",
+      "expected": {
+        "quality": "PARTIAL",
+        "excluded_paid_records": 1,
+        "missing": "pay_amount",
+        "do_not_coerce_to_zero": true
+      }
+    },
+    {
+      "id": "orders-unknown-status",
+      "scenario": "forward-compatible-enum",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-unknown-status.json",
+      "expected": {
+        "quality": "PARTIAL",
+        "preserve_raw_status": 987654,
+        "exclude_from_paid_cohort": true
+      }
+    },
+    {
+      "id": "orders-future-field",
+      "scenario": "forward-compatible-field",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/orders-future-field.json",
+      "expected": {
+        "quality": "COMPLETE",
+        "sales_fen": 3800,
+        "ignore_unknown_field_for_calculation": true
+      }
+    },
+    {
+      "id": "error-token-expired",
+      "scenario": "error-token-expired",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/error-token-expired.json",
+      "expected": {
+        "error_class": "TOKEN_EXPIRED",
+        "do_not_treat_as_empty": true,
+        "no_automatic_mock_fallback": true
+      }
+    },
+    {
+      "id": "error-no-app-scope",
+      "scenario": "error-no-app-scope",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/error-no-app-scope.json",
+      "expected": {
+        "error_class": "APP_PERMISSION_MISSING",
+        "do_not_treat_as_empty": true,
+        "no_automatic_mock_fallback": true
+      }
+    },
+    {
+      "id": "error-no-merchant-auth",
+      "scenario": "error-no-merchant-auth",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/error-no-merchant-auth.json",
+      "expected": {
+        "error_class": "MERCHANT_AUTH_REQUIRED",
+        "do_not_treat_as_empty": true,
+        "no_automatic_mock_fallback": true
+      }
+    },
+    {
+      "id": "error-rate-limit",
+      "scenario": "error-rate-limit",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "response_http_status": 200,
+      "response_file": "fixtures/error-rate-limit.json",
+      "expected": {
+        "error_class": "RATE_LIMITED",
+        "do_not_treat_as_empty": true,
+        "no_automatic_mock_fallback": true
+      }
+    },
+    {
+      "id": "transport-read-timeout",
+      "scenario": "network-timeout",
+      "endpoint": "orders",
+      "request": {
+        "method": "GET",
+        "path": "/goodlife/v1/trade/order/query/",
+        "query": {
+          "account_id": "900000000000001",
+          "page_num": 1,
+          "page_size": 100,
+          "update_order_start_time": 1794672000,
+          "update_order_end_time": 1794789000
+        }
+      },
+      "transport_error": {
+        "kind": "READ_TIMEOUT",
+        "after_ms": 15000
+      },
+      "expected": {
+        "retryable": true,
+        "maximum_extra_attempts": 2,
+        "no_automatic_mock_fallback": true
+      }
+    }
+  ]
+}

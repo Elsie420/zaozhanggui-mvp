@@ -1,0 +1,48 @@
+{
+  "scope": "synthetic UI only; no provider requests",
+  "steps": [
+    "business data failure leaves content creation usable",
+    "ambiguous submit survives reload and reuses exact key and body",
+    "copy editing requests local rerender without creating another work",
+    "late response from an unmounted page preserves a newer pending operation",
+    "authorization failure retains exact pending operation for recovery",
+    "stale list response cannot erase a newly accepted work",
+    "upload, tagging and real-only video remain usable without provider key",
+    "unknown submission is visible without automatic retry",
+    "mobile cream and green layout and disabled service history"
+  ],
+  "screenshots": [
+    "desktop-image.png",
+    "desktop-video.png",
+    "mobile-image.png",
+    "mobile-video.png"
+  ],
+  "layouts": [
+    {
+      "name": "desktop-image",
+      "viewport": 1366,
+      "width": 1366,
+      "background": "rgb(255, 254, 250)"
+    },
+    {
+      "name": "desktop-video",
+      "viewport": 1366,
+      "width": 1366,
+      "background": "rgb(255, 254, 250)"
+    },
+    {
+      "name": "mobile-image",
+      "viewport": 390,
+      "width": 390,
+      "background": "rgb(255, 254, 250)"
+    },
+    {
+      "name": "mobile-video",
+      "viewport": 390,
+      "width": 390,
+      "background": "rgb(255, 254, 250)"
+    }
+  ],
+  "page_errors": [],
+  "result": "passed"
+}

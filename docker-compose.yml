@@ -1,0 +1,21 @@
+name: zaozhanggui-mvp
+
+services:
+  app:
+    image: zaozhanggui:mvp
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "7860:7860"
+    volumes:
+      - zaozhanggui_workspace:/mnt/workspace
+      - zaozhanggui_postgres:/var/lib/postgresql/15/data
+    stop_grace_period: 80s
+    restart: unless-stopped
+
+volumes:
+  zaozhanggui_workspace:
+  zaozhanggui_postgres:

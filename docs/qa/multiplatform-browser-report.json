@@ -1,0 +1,88 @@
+{
+  "origin": "http://localhost:7860",
+  "started_at": "2026-11-17T12:10:14.391Z",
+  "steps": [
+    {
+      "name": "owner login defaults to ALL + MOCK with three persisted platform reports",
+      "result": "passed"
+    },
+    {
+      "name": "fusion evidence chooses persisted platform reports including partial coverage",
+      "result": "passed"
+    },
+    {
+      "name": "each platform filters reports and persisted products with pricing gates",
+      "result": "passed"
+    },
+    {
+      "name": "sync ALL creates independent tasks and preserves group across page changes",
+      "result": "passed"
+    },
+    {
+      "name": "three platform connections stay separate and Live remains gated",
+      "result": "passed"
+    },
+    {
+      "name": "mobile fused overview, evidence, products and connections fit viewport",
+      "result": "passed"
+    },
+    {
+      "name": "admin has read-only healthy runtime page",
+      "result": "passed"
+    },
+    {
+      "name": "no unexpected browser or API errors",
+      "result": "passed"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "multiplatform-desktop-overview.png",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "multiplatform-desktop-evidence.png",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "multiplatform-desktop-sync.png",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "multiplatform-desktop-connections.png",
+      "viewport": 1440,
+      "width": 1440
+    },
+    {
+      "name": "multiplatform-mobile-overview.png",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "multiplatform-mobile-evidence.png",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "multiplatform-mobile-products.png",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "multiplatform-mobile-connections.png",
+      "viewport": 390,
+      "width": 390
+    },
+    {
+      "name": "multiplatform-admin-status.png",
+      "viewport": 1366,
+      "width": 1366
+    }
+  ],
+  "errors": [],
+  "result": "passed",
+  "finished_at": "2026-11-17T12:10:46.705Z"
+}

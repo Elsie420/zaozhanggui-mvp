@@ -1,0 +1,33 @@
+{
+  "captured_date": "2026-11-17",
+  "official_document_version": "20261110173005",
+  "source_index": "https://modelscope.cn/api/v1/document/main_doc_CN_prod",
+  "target_prefix": "https://resouces.modelscope.cn/document/docdata/2026-11-10_17-29-CN",
+  "note": "Public documentation snapshots only; no account or cloud deployment was performed.",
+  "documents": [
+    {
+      "file": "docker.md",
+      "url": "https://modelscope.cn/docs/studios/docker",
+      "body_url": "https://resouces.modelscope.cn/document/docdata/2026-11-10_17-29-CN/dist/studios/docker/docker_CN.md",
+      "sha256": "6b924fcb74e0b75e759cb35fb14778509d1c22f57d88796cb82a9239837594e4"
+    },
+    {
+      "file": "create.md",
+      "url": "https://modelscope.cn/docs/studios/create",
+      "body_url": "https://resouces.modelscope.cn/document/docdata/2026-11-10_17-29-CN/dist/studios/create/create_CN.md",
+      "sha256": "c2bce7199db2ae2f0b96fe912ebee2f7bcb82511c21e21b31dbea861d6808da6"
+    },
+    {
+      "file": "resources.md",
+      "url": "https://modelscope.cn/docs/studios/resource-selections",
+      "body_url": "https://resouces.modelscope.cn/document/docdata/2026-11-10_17-29-CN/dist/studios/resource-selections/resource-selections_CN.md",
+      "sha256": "38ad4b37de0ba3f36e93b88538bfda470b5fed04aedc0d3c449e205961370d5d"
+    },
+    {
+      "file": "intro.md",
+      "url": "https://modelscope.cn/docs/studios/intro",
+      "body_url": "https://resouces.modelscope.cn/document/docdata/2026-11-10_17-29-CN/dist/studios/intro/intro_CN.md",
+      "sha256": "e2faa85890aebf967b193beb04f583b43db1203fd5653d0dd2dd75b9341650b1"
+    }
+  ]
+}

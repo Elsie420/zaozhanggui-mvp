@@ -1,0 +1,1590 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "抖音生活服务首版裁剪契约",
+  "contract_version": "2026-11-16.m1",
+  "captured_at": "2026-11-16",
+  "base_url": "https://open.douyin.com",
+  "note": "Official field types and required flags are retained for selected subtrees. x-known-values are descriptive, not a closed enum. This is a project snapshot, not an official OpenAPI distribution.",
+  "exclusions": [
+    {
+      "field": "orders.request.cursor",
+      "reason": "Official metadata says array, prose says comma-joined string. MVP uses page_num/page_size with bounded time windows."
+    },
+    {
+      "field": "products.response.data.products[].sku.actual_amount/origin_amount",
+      "reason": "Unit not explicit in the inspected field description. Use separately confirmed merchant inputs."
+    },
+    {
+      "field": "refunds.response monetary and timestamp fields",
+      "reason": "Not used by MVP metrics; refund completed-day membership is recorded from request filter. Official cross-day filter evidence is required before the daily count becomes available in LIVE."
+    },
+    {
+      "field": "verifications.response.data.records_v2",
+      "reason": "Complex interchangeable rights not supported in first release."
+    }
+  ],
+  "endpoints": {
+    "shops": {
+      "method": "GET",
+      "path": "/goodlife/v1/shop/poi/query/",
+      "scope": "life.capacity.shop",
+      "source_url": "https://developer.open-douyin.com/docs/resource/zh-CN/local-life/develop/OpenAPI/general-capabilities/life.capacity.shop/store-management/shop.query",
+      "request_query_schema": {
+        "type": "object",
+        "properties": {
+          "third_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "三方门店 id"
+          },
+          "account_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "本地生活商家账户 ID​​（account_id和poi_id，二者必填其一，若都填写，account_id优先）​"
+          },
+          "page": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页码 ，（从1开始）"
+          },
+          "poi_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "抖音门店 ID​​（account_id和poi_id，二者必填其一，若都填写，account_id优先）​"
+          },
+          "relation_type": {
+            "type": "integer",
+            "x-official-type": 10,
+            "description": "账户门店关系枚举：0-认领1-关联（平行经营使用）2-挂靠（云连锁使用）（仅支持单选，不传时默认按0-认领处理）relation_type为1或2时，account_id必填",
+            "x-known-values": [
+              {
+                "value": 0,
+                "name": "Claimed"
+              },
+              {
+                "value": 1,
+                "name": "Related"
+              },
+              {
+                "value": 2,
+                "name": "Attached"
+              }
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页大小​​数值范围：[1, 50]"
+          }
+        },
+        "additionalProperties": true
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "门店总数"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误描述"
+              },
+              "pois": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "poi": {
+                      "type": "object",
+                      "properties": {
+                        "poi_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "门店POI id"
+                        },
+                        "poi_name": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "门店名称"
+                        },
+                        "address": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "门店地址"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "x-official-type": 14
+                    },
+                    "root_account": {
+                      "type": "object",
+                      "properties": {
+                        "account_name": {
+                          "type": "string",
+                          "x-official-type": 8
+                        },
+                        "account_type": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "TradeMark 品牌Shop 门店"
+                        },
+                        "account_id": {
+                          "type": "string",
+                          "x-official-type": 8
+                        }
+                      },
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "根账户（总户）"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "x-official-type": 14
+                },
+                "x-official-type": 11,
+                "description": "门店账户信息"
+              }
+            },
+            "required": [
+              "error_code",
+              "description"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "sub_description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "子描述"
+              },
+              "sub_error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "子错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "描述"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "logid": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "抖音日志 id，可用于排查问题"
+              },
+              "now": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "调用时间，单位为s"
+              }
+            },
+            "required": [
+              "sub_description",
+              "sub_error_code",
+              "description",
+              "error_code",
+              "logid",
+              "now"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "扩展信息"
+          }
+        },
+        "required": [
+          "data",
+          "extra"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "products": {
+      "method": "GET",
+      "path": "/goodlife/v1/goods/product/online/query/",
+      "scope": "life.capacity.goods.query",
+      "source_url": "https://developer.open-douyin.com/docs/resource/zh-CN/local-life/develop/OpenAPI/general-capabilities/product-query/online.query",
+      "request_query_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "第一页不传，之后用前一次返回的next_cursor传入进行翻页"
+          },
+          "account_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "商家ID，传入时服务商须与该商家满足授权关系"
+          },
+          "goods_creator_type": {
+            "type": "integer",
+            "x-official-type": 10,
+            "description": "区分商品创建者的查询方式\n0 - 查询服务商/开发者创建的商品\n1 - 查询商家（account_id）创建的商品",
+            "x-known-values": [
+              {
+                "value": 0,
+                "name": "PARTNER"
+              },
+              {
+                "value": 1,
+                "name": "MERCHANT"
+              }
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "分页数量，不传默认为5，最大上限50"
+          },
+          "product_name": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "商品名称（长度不超过30，支持模糊搜索）"
+          },
+          "poi_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "x-official-type": 5
+            },
+            "x-official-type": 11,
+            "description": "门店ID list，可支持最多传入100家门店注意：若传入poi_ids参数值仅为 0，系统将视其为空值。此时，接口将默认返回该商户下的商品数据。"
+          },
+          "query_all_poi": {
+            "type": "boolean",
+            "x-official-type": 7,
+            "description": "是否查询商品全量关联门店\n设置为true时，分页数量最大上限为20"
+          },
+          "status": {
+            "type": "integer",
+            "x-official-type": 10,
+            "description": "筛选在线状态，1-在线 2-下线 3-封禁",
+            "x-known-values": [
+              {
+                "value": 1,
+                "name": "ONLINE"
+              },
+              {
+                "value": 2,
+                "name": "OFFLINE"
+              },
+              {
+                "value": 3,
+                "name": "BAN"
+              },
+              {
+                "value": 4,
+                "name": "DELETE"
+              }
+            ]
+          },
+          "ext_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "x-official-type": 5
+            },
+            "x-official-type": 11,
+            "description": "外部门店ID list，可支持最多传入100家门店"
+          },
+          "goods_query_type": {
+            "type": "integer",
+            "x-official-type": 10,
+            "description": "新商品查询参数，使用goods_query_type这个的时候，goods_creator_type不生效查询全量商品时该字段必传自研商家goods_query_type传2（自研商家可以查询全量商品，包含自研商家自己创建以及代运营或服务商等身份创建的商品）服务商goods_query_type传3goods_query_type为1仅限餐饮KA商家可用，不推荐传1，可能会出现不返回信息的情况",
+            "x-known-values": [
+              {
+                "value": 1,
+                "name": "KASelfAccountOwned"
+              },
+              {
+                "value": 2,
+                "name": "SelfAccountOwned"
+              },
+              {
+                "value": 3,
+                "name": "SaasPartnerQueryMerchantAccountOwned"
+              }
+            ]
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": true
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "extra": {
+            "type": "object",
+            "properties": {
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "logid": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "抖音日志 id，可用于排查问题"
+              },
+              "now": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "调用时间，单位为s"
+              },
+              "sub_description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "子描述"
+              },
+              "sub_error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "子错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "描述"
+              }
+            },
+            "required": [
+              "error_code",
+              "logid",
+              "now",
+              "sub_description",
+              "sub_error_code",
+              "description"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "扩展信息"
+          },
+          "BaseResp": {
+            "type": "object",
+            "properties": {
+              "StatusCode": {
+                "type": "integer",
+                "x-official-type": 4
+              },
+              "StatusMessage": {
+                "type": "string",
+                "x-official-type": 8
+              }
+            },
+            "additionalProperties": true,
+            "x-official-type": 14
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误码描述"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "has_more": {
+                "type": "boolean",
+                "x-official-type": 7
+              },
+              "next_cursor": {
+                "type": "string",
+                "x-official-type": 8
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "sku": {
+                      "type": "object",
+                      "properties": {
+                        "sku_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "sku id，创建时不必填写"
+                        },
+                        "sku_name": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "sku名"
+                        },
+                        "status": {
+                          "type": "integer",
+                          "x-official-type": 10,
+                          "description": "状态",
+                          "x-known-values": [
+                            {
+                              "value": -1,
+                              "name": "DELETE"
+                            },
+                            {
+                              "value": 1,
+                              "name": "ONLINE"
+                            },
+                            {
+                              "value": 2,
+                              "name": "OFFLINE"
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "售卖单元"
+                    },
+                    "online_status": {
+                      "type": "integer",
+                      "x-official-type": 10,
+                      "description": "在线状态 1-在线 2-下线 3-封禁",
+                      "x-known-values": [
+                        {
+                          "value": 1,
+                          "name": "ONLINE"
+                        },
+                        {
+                          "value": 2,
+                          "name": "OFFLINE"
+                        },
+                        {
+                          "value": 3,
+                          "name": "BAN"
+                        },
+                        {
+                          "value": 4,
+                          "name": "DELETE"
+                        }
+                      ]
+                    },
+                    "product": {
+                      "type": "object",
+                      "properties": {
+                        "product_name": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商品名"
+                        },
+                        "biz_line": {
+                          "type": "integer",
+                          "x-official-type": 10,
+                          "description": "业务线",
+                          "x-known-values": [
+                            {
+                              "value": 1,
+                              "name": "SAIYAN"
+                            },
+                            {
+                              "value": 2,
+                              "name": "XST"
+                            },
+                            {
+                              "value": 3,
+                              "name": "POI"
+                            },
+                            {
+                              "value": 4,
+                              "name": "INDUSTRY_EDU"
+                            },
+                            {
+                              "value": 5,
+                              "name": "MINI"
+                            },
+                            {
+                              "value": 7,
+                              "name": "DCD"
+                            },
+                            {
+                              "value": 8,
+                              "name": "ECOM"
+                            }
+                          ]
+                        },
+                        "category_id": {
+                          "type": "integer",
+                          "x-official-type": 5,
+                          "description": "品类id"
+                        },
+                        "product_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商品Id，创建时不必填写，更新时如有out_id可不填写"
+                        },
+                        "product_type": {
+                          "type": "integer",
+                          "x-official-type": 10,
+                          "description": "商品类型",
+                          "x-known-values": [
+                            {
+                              "value": 1,
+                              "name": "GROUPON"
+                            },
+                            {
+                              "value": 2,
+                              "name": "VIRTUAL"
+                            },
+                            {
+                              "value": 3,
+                              "name": "PRESALE"
+                            },
+                            {
+                              "value": 4,
+                              "name": "HOTEL_HOME"
+                            },
+                            {
+                              "value": 5,
+                              "name": "SCENIC_TICKET"
+                            },
+                            {
+                              "value": 6,
+                              "name": "TAKE_OUT"
+                            },
+                            {
+                              "value": 7,
+                              "name": "TRAVEL_FOLLOW_UP"
+                            },
+                            {
+                              "value": 8,
+                              "name": "SPU_TYPE_ONE_DAY_TRIP"
+                            },
+                            {
+                              "value": 9,
+                              "name": "HOUSE"
+                            },
+                            {
+                              "value": 10,
+                              "name": "DCD"
+                            },
+                            {
+                              "value": 11,
+                              "name": "VOUCHER"
+                            },
+                            {
+                              "value": 12,
+                              "name": "PRESALE_V2"
+                            },
+                            {
+                              "value": 13,
+                              "name": "BOOKING"
+                            },
+                            {
+                              "value": 14,
+                              "name": "DELIVERY"
+                            },
+                            {
+                              "value": 15,
+                              "name": "TIMES_CARD"
+                            },
+                            {
+                              "value": 16,
+                              "name": "TAKEAWAY"
+                            },
+                            {
+                              "value": 17,
+                              "name": "AGGREGATE_TAKEAWAY"
+                            },
+                            {
+                              "value": 18,
+                              "name": "CEC"
+                            },
+                            {
+                              "value": 19,
+                              "name": "TAKEAWAY_PRESALE"
+                            },
+                            {
+                              "value": 20,
+                              "name": "CLUE"
+                            },
+                            {
+                              "value": 21,
+                              "name": "AFFILIATED"
+                            },
+                            {
+                              "value": 22,
+                              "name": "APPOINTMENT"
+                            },
+                            {
+                              "value": 23,
+                              "name": "INSTANT_RETAIL"
+                            },
+                            {
+                              "value": 24,
+                              "name": "RECEPTION"
+                            },
+                            {
+                              "value": 25,
+                              "name": "CLUE_COLLECTOR"
+                            },
+                            {
+                              "value": 26,
+                              "name": "MARKETING_ASSETS"
+                            },
+                            {
+                              "value": 27,
+                              "name": "AGGREGATE"
+                            },
+                            {
+                              "value": 28,
+                              "name": "RETAIL"
+                            },
+                            {
+                              "value": 29,
+                              "name": "PREPAID"
+                            },
+                            {
+                              "value": 30,
+                              "name": "SPU_VIRTUAL"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "product_name",
+                        "biz_line",
+                        "category_id",
+                        "product_type"
+                      ],
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "商品"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "x-official-type": 14
+                },
+                "x-official-type": 11,
+                "description": "线上数据列表"
+              }
+            },
+            "required": [
+              "description",
+              "error_code"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "业务参数"
+          }
+        },
+        "required": [
+          "extra",
+          "BaseResp"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "orders": {
+      "method": "GET",
+      "path": "/goodlife/v1/trade/order/query/",
+      "scope": "life.capacity.order.query",
+      "source_url": "https://developer.open-douyin.com/docs/resource/zh-CN/local-life/develop/OpenAPI/general-capabilities/order.query/query",
+      "request_query_schema": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "来客商户根账户ID"
+          },
+          "update_order_start_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "修改起始时间 （秒时间戳，修改起止时间必须同时传入）"
+          },
+          "order_status": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "订单状态（0=初始化、100=待支付、101=支付取消、200=已支付、201=待使用、1=已完成、150=部分支付）"
+          },
+          "open_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "抖音内部用户的一种唯一标识如果对接了会员通，可以通过接收会员入会SPI接口获取并保存"
+          },
+          "order_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "抖音生活服务订单ID见抖音-团购频道-订单详情"
+          },
+          "create_order_start_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "创单起始时间 （秒时间戳，创单起止时间必须同时传入）"
+          },
+          "ext_order_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "开发者系统中的订单号"
+          },
+          "get_secret_number": {
+            "type": "boolean",
+            "x-official-type": 7,
+            "description": "是否需要查询配送信息（已废弃，当前接口忽略该参数）"
+          },
+          "create_order_end_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "创单结束时间（秒时间戳，创单起止时间必须同时传入）"
+          },
+          "update_order_end_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "修改结束时间（秒时间戳，修改起止时间必须同时传入）"
+          },
+          "page_size": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页大小，取值范围1～100（page_num×page_size 不得超过 10000，超过一万使用 Cursor 参数查询）"
+          },
+          "page_num": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页数从1开始，如果使用page分页，页数*大小不能超过10000"
+          }
+        },
+        "required": [
+          "account_id",
+          "page_size",
+          "page_num"
+        ],
+        "additionalProperties": true
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "extra": {
+            "type": "object",
+            "properties": {
+              "sub_description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "子描述"
+              },
+              "sub_error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "子错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "描述"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "logid": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "抖音日志 id，可用于排查问题"
+              },
+              "now": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "调用时间，单位为s"
+              }
+            },
+            "required": [
+              "sub_description",
+              "sub_error_code",
+              "description",
+              "error_code",
+              "logid",
+              "now"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "扩展信息"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "page": {
+                "type": "object",
+                "properties": {
+                  "page_num": {
+                    "type": "integer",
+                    "x-official-type": 4,
+                    "description": "页数从1开始"
+                  },
+                  "page_size": {
+                    "type": "integer",
+                    "x-official-type": 4,
+                    "description": "页面大小"
+                  },
+                  "total": {
+                    "type": "integer",
+                    "x-official-type": 5,
+                    "description": "页面总量"
+                  }
+                },
+                "additionalProperties": true,
+                "x-official-type": 14,
+                "description": "分页信息"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误描述"
+              },
+              "orders": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "count": {
+                      "type": "integer",
+                      "x-official-type": 4,
+                      "description": "该笔订单包含的券数量"
+                    },
+                    "update_order_time": {
+                      "type": "integer",
+                      "x-official-type": 5,
+                      "description": "最新修改时间，10位时间戳，秒时间戳"
+                    },
+                    "order_status": {
+                      "type": "integer",
+                      "x-official-type": 4,
+                      "description": "订单状态（OrderStatus_Init 初始化 OrderStatus = 0OrderStatus_WaitPay 待支付 OrderStatus = 100OrderStatus_Cancel 订单关闭 OrderStatus = 101OrderStatus_PaySuccess 支付成功 OrderStatus = 200OrderStatus_Available 待使用 OrderStatus = 201OrderStatus_Finish 交易成功 OrderStatus = 1OrderStatus_PartPay 部分支付 OrderStatus = 150）注：已履约的订单出现退款，订单状态不变        核销后退款和核销前退款，订单的order_stauts都等于1（交易成功）"
+                    },
+                    "products": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "sku_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "商品id"
+                          },
+                          "product_name": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "商品名称"
+                          },
+                          "num": {
+                            "type": "integer",
+                            "x-official-type": 4,
+                            "description": "数量"
+                          },
+                          "product_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "商品id 同skuid"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "x-official-type": 14
+                      },
+                      "x-official-type": 11,
+                      "description": "商品信息（只在团购和外卖场景下返回）提货券不返回"
+                    },
+                    "pay_time": {
+                      "type": "integer",
+                      "x-official-type": 5,
+                      "description": "订单支付时间，10位时间戳，秒时间戳"
+                    },
+                    "order_id": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "抖音订单ID"
+                    },
+                    "order_type": {
+                      "type": "integer",
+                      "x-official-type": 4,
+                      "description": "订单类型，21-团购，31-预定，41-老外卖、90-外卖/提货劵，51、70-次卡，60-券交易，100-预约品，110-买单订单"
+                    },
+                    "pay_amount": {
+                      "type": "integer",
+                      "x-official-type": 4,
+                      "description": "实付金额，单位分。"
+                    },
+                    "create_order_time": {
+                      "type": "integer",
+                      "x-official-type": 5,
+                      "description": "订单创建时间，10位时间戳，秒时间戳"
+                    },
+                    "merchant_info": {
+                      "type": "object",
+                      "properties": {
+                        "account_name": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商家名称"
+                        },
+                        "account_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商家账户id"
+                        }
+                      },
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "商家信息"
+                    },
+                    "certificate": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "order_item_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "券维度的订单id (组品模式下，对应子品单)"
+                          },
+                          "certificate_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "抖音内部的券码唯一标识"
+                          },
+                          "item_status": {
+                            "type": "integer",
+                            "x-official-type": 4,
+                            "description": "item单（券维度的）订单状态( OrderItemStatus_Init 初始化 OrderItemStatus = 0OrderItemStatus_Finish 交易成功 OrderItemStatus = 1OrderItemStatus_WaitPay 待支付 OrderItemStatus = 10OrderItemStatus_PartPay  部分支付  OrderItemStatus = 15OrderItemStatus_PaySuccess 支付成功 OrderItemStatus = 20OrderItemStatus_Availabe 待使用 OrderItemStatus = 100OrderItemStatus_Close 交易关闭 OrderItemStatus = 101OrderItemStatus_Booking 预约中 OrderItemStatus = 200OrderItemStatus_BookSuccess 已预约 OrderItemStatus = 201OrderItemStatus_Refunding 退款中 OrderItemStatus = 300OrderItemStatus_RefundSuccess 已退款 OrderItemStatus = 301OrderItemStatus_Fulfilling 履约中 OrderItemStatus = 400OrderItemStatus_FulfilSuccess 已履约 OrderItemStatus = 401）"
+                          },
+                          "item_update_time": {
+                            "type": "integer",
+                            "x-official-type": 5,
+                            "description": "item单（券维度的）订单更新时间 秒时间戳"
+                          }
+                        },
+                        "additionalProperties": true,
+                        "x-official-type": 14
+                      },
+                      "x-official-type": 11,
+                      "description": "券"
+                    }
+                  },
+                  "additionalProperties": true,
+                  "x-official-type": 14
+                },
+                "x-official-type": 11,
+                "description": "订单"
+              }
+            },
+            "required": [
+              "error_code",
+              "description"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "数据列表"
+          }
+        },
+        "required": [
+          "extra"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "verifications": {
+      "method": "GET",
+      "path": "/goodlife/v1/fulfilment/certificate/verify_record/query/",
+      "scope": "life.capacity.billing",
+      "source_url": "https://developer.open-douyin.com/docs/resource/zh-CN/local-life/develop/OpenAPI/general-capabilities/life.capacity.billing/certificate.verifyrecord.query",
+      "request_query_schema": {
+        "type": "object",
+        "properties": {
+          "start_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "起始时间戳,单位秒,不传表示今天"
+          },
+          "account_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "商家信息"
+          },
+          "cursor": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "游标,传前一页最后一条记录的游标(首页传0)"
+          },
+          "end_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "截止时间戳,单位秒"
+          },
+          "poi_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "x-official-type": 8
+            },
+            "x-official-type": 11,
+            "description": "门店信息"
+          },
+          "size": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页大小, 1~20"
+          }
+        },
+        "required": [
+          "account_id",
+          "cursor",
+          "size"
+        ],
+        "additionalProperties": true
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "records": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "object",
+                      "properties": {
+                        "pay_amount": {
+                          "type": "integer",
+                          "x-official-type": 4,
+                          "description": "实付金额,单位分"
+                        },
+                        "original_amount": {
+                          "type": "integer",
+                          "x-official-type": 4,
+                          "description": "原价,单位分"
+                        }
+                      },
+                      "required": [
+                        "pay_amount",
+                        "original_amount"
+                      ],
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "金额信息"
+                    },
+                    "certificate_id": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "券ID"
+                    },
+                    "sku": {
+                      "type": "object",
+                      "properties": {
+                        "sku_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商品SKU ID"
+                        },
+                        "title": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商品名称"
+                        },
+                        "product_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商品id"
+                        },
+                        "account_id": {
+                          "type": "string",
+                          "x-official-type": 8,
+                          "description": "商户id"
+                        }
+                      },
+                      "required": [
+                        "sku_id"
+                      ],
+                      "additionalProperties": true,
+                      "x-official-type": 14,
+                      "description": "SKU"
+                    },
+                    "can_cancel": {
+                      "type": "boolean",
+                      "x-official-type": 7,
+                      "description": "是否可撤销"
+                    },
+                    "verify_time": {
+                      "type": "integer",
+                      "x-official-type": 5,
+                      "description": "验券时间（单位秒，时间戳）"
+                    },
+                    "cursor": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "游标,无业务意义"
+                    },
+                    "verify_id": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "验券记录ID"
+                    },
+                    "verify_type": {
+                      "type": "integer",
+                      "x-official-type": 10,
+                      "description": "验券类型",
+                      "x-known-values": [
+                        {
+                          "value": 0,
+                          "name": "UNKNOWN"
+                        },
+                        {
+                          "value": 1,
+                          "name": "USER"
+                        },
+                        {
+                          "value": 2,
+                          "name": "MERCHANT_QRCODE"
+                        },
+                        {
+                          "value": 3,
+                          "name": "MERCHANT_CODE"
+                        },
+                        {
+                          "value": 4,
+                          "name": "OPENAPI"
+                        },
+                        {
+                          "value": 5,
+                          "name": "LIFE"
+                        },
+                        {
+                          "value": 7,
+                          "name": "AUTO"
+                        },
+                        {
+                          "value": 8,
+                          "name": "FULFILLED_AFTER_PAYMENT"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "type": "integer",
+                      "x-official-type": 10,
+                      "description": "核销记录的状态",
+                      "x-known-values": [
+                        {
+                          "value": 1,
+                          "name": "VERIFIED"
+                        },
+                        {
+                          "value": 2,
+                          "name": "CANCELED"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "certificate_id",
+                    "can_cancel",
+                    "verify_time",
+                    "cursor",
+                    "verify_id",
+                    "verify_type",
+                    "status"
+                  ],
+                  "additionalProperties": true,
+                  "x-official-type": 14
+                },
+                "x-official-type": 11,
+                "description": "核销记录"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误描述"
+              },
+              "total": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "记录总数"
+              }
+            },
+            "required": [
+              "error_code",
+              "description",
+              "total"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "数据"
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "logid": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "抖音日志 id，可用于排查问题"
+              },
+              "now": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "调用时间，单位为s"
+              },
+              "sub_description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "子描述"
+              },
+              "sub_error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "子错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "描述"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              }
+            },
+            "required": [
+              "logid",
+              "now",
+              "sub_description",
+              "sub_error_code",
+              "description",
+              "error_code"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14,
+            "description": "扩展信息"
+          }
+        },
+        "required": [
+          "data",
+          "extra"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "refunds": {
+      "method": "GET",
+      "path": "/goodlife/v1/akte/after_sale/order/query/",
+      "scope": "life.capacity.catering_after_sale_order",
+      "source_url": "https://developer.open-douyin.com/docs/resource/zh-CN/local-life/develop/OpenAPI/general-capabilities/groupon-refund/refund-list-query",
+      "request_query_schema": {
+        "type": "object",
+        "properties": {
+          "create_order_end_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "退款创单结束时间（秒时间戳，创单起止时间必须同时传入）"
+          },
+          "create_order_start_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "退款创单起始时间（秒时间戳，创单起止时间必须同时传入）"
+          },
+          "cursor": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "查询游标，第一页查询传0，翻页查使用上一次查询返回cursor"
+          },
+          "page_size": {
+            "type": "integer",
+            "x-official-type": 4,
+            "description": "页大小，取值范围1～100"
+          },
+          "refund_done_end_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "退款完成起始时间（秒时间戳，修改起止时间必须同时传入）"
+          },
+          "refund_done_start_time": {
+            "type": "integer",
+            "x-official-type": 5,
+            "description": "退款完成起始时间（秒时间戳，修改起止时间必须同时传入）"
+          },
+          "refund_status": {
+            "type": "integer",
+            "x-official-type": 10,
+            "description": "初始化 INIT=9;审核中 AUDITING=10;已审核 AUDITED=20;已拒绝 REJECTED=25;平台仲裁 ARBITRATE=30;取消退款 CANCEL=40;退款成功 SUCCESS=50;退款失败 FAIL=59",
+            "x-known-values": [
+              {
+                "value": 9,
+                "name": "INIT"
+              },
+              {
+                "value": 10,
+                "name": "AUDITING"
+              },
+              {
+                "value": 20,
+                "name": "AUDITED"
+              },
+              {
+                "value": 25,
+                "name": "REJECTED"
+              },
+              {
+                "value": 30,
+                "name": "ARBITRATE"
+              },
+              {
+                "value": 40,
+                "name": "CANCEL"
+              },
+              {
+                "value": 50,
+                "name": "SUCCESS"
+              },
+              {
+                "value": 59,
+                "name": "FAIL"
+              }
+            ]
+          },
+          "account_id": {
+            "type": "string",
+            "x-official-type": 8,
+            "description": "商户ID，响应参数仅返回该商户ID的账单信息，不支持树级结构查询（入参总店账户ID，不会返回分店收款的账户数据）"
+          }
+        },
+        "required": [
+          "page_size",
+          "account_id"
+        ],
+        "additionalProperties": true
+      },
+      "response_schema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误描述"
+              },
+              "after_sale_order_list": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "order_id": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "订单id"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "x-official-type": 10,
+                      "description": "提现状态 1 提现中 2 成功 3 失败",
+                      "x-known-values": [
+                        {
+                          "value": 9,
+                          "name": "INIT"
+                        },
+                        {
+                          "value": 10,
+                          "name": "AUDITING"
+                        },
+                        {
+                          "value": 20,
+                          "name": "AUDITED"
+                        },
+                        {
+                          "value": 25,
+                          "name": "REJECTED"
+                        },
+                        {
+                          "value": 30,
+                          "name": "ARBITRATE"
+                        },
+                        {
+                          "value": 40,
+                          "name": "CANCEL"
+                        },
+                        {
+                          "value": 50,
+                          "name": "SUCCESS"
+                        },
+                        {
+                          "value": 59,
+                          "name": "FAIL"
+                        }
+                      ]
+                    },
+                    "after_sale_id": {
+                      "type": "string",
+                      "x-official-type": 8,
+                      "description": "售后单id"
+                    },
+                    "refund_info_list": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "refund_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "售后退款子单ID"
+                          },
+                          "order_item_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "子订单id(券包需求下线该字段)"
+                          },
+                          "certificate_id": {
+                            "type": "string",
+                            "x-official-type": 8,
+                            "description": "券id"
+                          },
+                          "refund_status": {
+                            "type": "integer",
+                            "x-official-type": 10,
+                            "description": "售后退款状态",
+                            "x-known-values": [
+                              {
+                                "value": 100,
+                                "name": "INIT"
+                              },
+                              {
+                                "value": 199,
+                                "name": "FAIL"
+                              },
+                              {
+                                "value": 201,
+                                "name": "PROCESSING"
+                              },
+                              {
+                                "value": 299,
+                                "name": "AUDIT_FAIL"
+                              },
+                              {
+                                "value": 500,
+                                "name": "SUCCESS"
+                              }
+                            ]
+                          }
+                        },
+                        "additionalProperties": true,
+                        "x-official-type": 14
+                      },
+                      "x-official-type": 11,
+                      "description": "售后子单信息"
+                    }
+                  },
+                  "required": [
+                    "status",
+                    "after_sale_id"
+                  ],
+                  "additionalProperties": true,
+                  "x-official-type": 14
+                },
+                "x-official-type": 11,
+                "description": "售后单信息"
+              },
+              "cursor": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "下一次查询的入参"
+              },
+              "has_more": {
+                "type": "boolean",
+                "x-official-type": 7,
+                "description": "是否还有数据"
+              }
+            },
+            "required": [
+              "error_code",
+              "description"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14
+          },
+          "extra": {
+            "type": "object",
+            "properties": {
+              "sub_error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "子错误码"
+              },
+              "description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "错误码描述"
+              },
+              "error_code": {
+                "type": "integer",
+                "x-official-type": 4,
+                "description": "错误码"
+              },
+              "logid": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "标识请求的唯一id"
+              },
+              "now": {
+                "type": "integer",
+                "x-official-type": 5,
+                "description": "毫秒级时间戳"
+              },
+              "sub_description": {
+                "type": "string",
+                "x-official-type": 8,
+                "description": "子错误码描述"
+              }
+            },
+            "required": [
+              "sub_error_code",
+              "description",
+              "error_code",
+              "logid",
+              "now",
+              "sub_description"
+            ],
+            "additionalProperties": true,
+            "x-official-type": 14
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "method": "Existing host venv Pillow and existing application container FFmpeg; current render.py commands; no model calls or image rebuild",
+  "poster": "900x1200",
+  "cover": "720x1280",
+  "results": [
+    {
+      "case": "real-only",
+      "width": 720,
+      "height": 1280,
+      "codec": "h264",
+      "duration": 20.0,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "audio": false,
+      "frames": "600",
+      "fps": "30/1",
+      "cta_boundary_pixels": [
+        [
+          160,
+          87,
+          44
+        ],
+        [
+          39,
+          66,
+          46
+        ],
+        [
+          39,
+          66,
+          46
+        ]
+      ]
+    },
+    {
+      "case": "mixed-ten-shots",
+      "width": 720,
+      "height": 1280,
+      "codec": "h264",
+      "duration": 20.002,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "audio": false,
+      "frames": "600",
+      "fps": "30/1",
+      "cta_boundary_pixels": [
+        [
+          160,
+          87,
+          44
+        ],
+        [
+          41,
+          66,
+          46
+        ],
+        [
+          37,
+          64,
+          44
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "bills": [
+    {
+      "params": {
+        "pageQuery": {
+          "endBillDate": 1794758399999,
+          "page": {
+            "pageNo": 1,
+            "pageSize": 2
+          },
+          "shopId": 1331525570,
+          "beginBillDate": 1794672000000
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "count": 0,
+          "values": []
+        },
+        "id": "SYNTHETIC"
+      }
+    }
+  ],
+  "synthetic": true,
+  "products": [
+    {
+      "params": {
+        "request": {
+          "pageSize": 2,
+          "shopId": 1331525570,
+          "pageIndex": 1
+        }
+      },
+      "response": {
+        "error": null,
+        "result": {
+          "couponItemList": [],
+          "total": 0
+        },
+        "id": "SYNTHETIC"
+      }
+    }
+  ]
+}

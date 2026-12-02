@@ -1,0 +1,14 @@
+{
+  "data": {
+    "error_code": 2119003,
+    "description": "request frequency exceeded"
+  },
+  "extra": {
+    "error_code": 2119003,
+    "description": "request frequency exceeded",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0024",
+    "now": 1794789000
+  }
+}

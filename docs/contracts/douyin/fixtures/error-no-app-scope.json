@@ -1,0 +1,14 @@
+{
+  "data": {
+    "error_code": 2190004,
+    "description": "application permission denied"
+  },
+  "extra": {
+    "error_code": 2190004,
+    "description": "application permission denied",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0022",
+    "now": 1794789000
+  }
+}

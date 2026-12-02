@@ -1,0 +1,16 @@
+{
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "total": 0,
+    "pois": []
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0014",
+    "now": 1794789000
+  }
+}

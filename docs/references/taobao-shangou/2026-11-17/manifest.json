@@ -1,0 +1,121 @@
+{
+  "retrieved_at": "2026-11-17T19:56:31.33965+08:00",
+  "kind": "official-api-field-contracts-plus-discovery-assets",
+  "sources": [
+    {
+      "url": "https://open.shop.ele.me/base/documents/couponsolutin",
+      "sha256": "7a144c1bb20d759e273dd586f0bac70d0601e0205d9284eaa9a446aa6d95c970",
+      "file": "coupon-solution.html"
+    },
+    {
+      "url": "https://open.shop.ele.me/base/documents/merchantcouponlogin",
+      "sha256": "7a144c1bb20d759e273dd586f0bac70d0601e0205d9284eaa9a446aa6d95c970",
+      "file": "merchant-coupon-login.html"
+    },
+    {
+      "method": "getFirstDirectory",
+      "file": "api-directory.json",
+      "sha256": "2d6b1b6c939b5a6653fc60f544d38e5c7c1f5850fb6c0807d09e7f28a1d4b269",
+      "kind": "official-public-document-service-response",
+      "service": "DocGenerationService",
+      "params": {
+        "docType": "API_DOC"
+      },
+      "url": "https://open.shop.ele.me/api/invoke?method=DocGenerationService.getFirstDirectory"
+    },
+    {
+      "method": "getServiceApiInfoByClassName",
+      "file": "coupon-product-official.json",
+      "sha256": "d2984bad54b71eb5d251024684654e29b16913d8c95d957a4bbd4a1de0efa433",
+      "kind": "official-public-document-service-response",
+      "service": "AssistantService",
+      "params": {
+        "className": "eleme.couponProduct"
+      },
+      "url": "https://open.shop.ele.me/api/invoke?method=AssistantService.getServiceApiInfoByClassName"
+    },
+    {
+      "method": "getServiceApiInfoByClassName",
+      "file": "eleme.couponBill.json",
+      "sha256": "009c875c41a5171488295e26ae76c180e2745bf5b2746e6fad63dfffc66dc9db",
+      "kind": "official-public-document-service-response",
+      "service": "AssistantService",
+      "params": {
+        "className": "eleme.couponBill"
+      },
+      "url": "https://open.shop.ele.me/api/invoke?method=AssistantService.getServiceApiInfoByClassName"
+    },
+    {
+      "method": "getServiceApiInfoByClassName",
+      "file": "eleme.couponFulfill.json",
+      "sha256": "afcd095cc3de077b428a01402086c9e6f7d23e21a5284cf4c79c462bf2cb1e1b",
+      "kind": "official-public-document-service-response",
+      "service": "AssistantService",
+      "params": {
+        "className": "eleme.couponFulfill"
+      },
+      "url": "https://open.shop.ele.me/api/invoke?method=AssistantService.getServiceApiInfoByClassName"
+    },
+    {
+      "method": "getServiceApiInfoByClassName",
+      "file": "eleme.couponShop.json",
+      "sha256": "d73fadd8e7537ef775bb405c969e979d7cf22a96d83149f5fa8075ab8f9f43c9",
+      "kind": "official-public-document-service-response",
+      "service": "AssistantService",
+      "params": {
+        "className": "eleme.couponShop"
+      },
+      "url": "https://open.shop.ele.me/api/invoke?method=AssistantService.getServiceApiInfoByClassName"
+    },
+    {
+      "file": "coupon-api-directory.json",
+      "method": "getApiDocTab",
+      "sha256": "96f92733f653130fa94aea978e81be3b59d07ee41699b50e9e8313b687505650",
+      "service": "DocGenerationService",
+      "url": "https://open.shop.ele.me/api/invoke?method=DocGenerationService.getApiDocTab",
+      "kind": "official-public-document-service-response-not-instore",
+      "params": {
+        "docId": "70054d057dd64b68bf23bba7abdf09a3",
+        "docType": "API_DOC"
+      }
+    }
+  ],
+  "discovery_assets": [
+    {
+      "sha256": "143ec17b07774a0cce04a6002ede9e8a7a343df64011dfd17ce2a8e34608e157",
+      "file": "portal-index.js"
+    },
+    {
+      "sha256": "509ba86e6e7e7c8bda25136faf1dce809aa928d0ef86ee791795c45525cd8e19",
+      "file": "app-list.json"
+    },
+    {
+      "sha256": "e831e5c4c98230a14feb77002004e90da6a815b1453fd149953875b12743e94b",
+      "file": "base-app-config.json"
+    },
+    {
+      "sha256": "35d6c35a38d3a6f3ebb2bb6c306825acd3b6688861f7fc696c2862318263de6c",
+      "file": "base-index.js"
+    },
+    {
+      "sha256": "d02e2330009533dccdc091c72862162e3ab3f9ab38326c458f8144e9cacf75e7",
+      "file": "base-vendors.js"
+    },
+    {
+      "sha256": "bf23ade00c07c3cdb7fa00177dcc1eaeedbb66dab41ec728f4a3e80e6ba931b4",
+      "file": "documents.js"
+    },
+    {
+      "sha256": "da0b97679296ef44a7af57f3c3a806aecfe5c90e25d8f11382f87d77c75aba60",
+      "file": "api-list.js"
+    }
+  ],
+  "derived_assets": [
+    {
+      "kind": "extracted-official-method",
+      "file": "product-page-contract.json",
+      "sha256": "6a6830c12d3322ec62a05f1245512a613d40056a50b15ba89819a1d535274a5b",
+      "source_file": "coupon-product-official.json"
+    }
+  ]
+}

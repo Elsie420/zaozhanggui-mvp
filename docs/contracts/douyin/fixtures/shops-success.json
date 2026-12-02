@@ -1,0 +1,29 @@
+{
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "total": 1,
+    "pois": [
+      {
+        "poi": {
+          "poi_id": "900000000000101",
+          "poi_name": "灶掌柜模拟餐饮店",
+          "address": "模拟地址，不对应实际商家"
+        },
+        "root_account": {
+          "account_id": "900000000000001",
+          "account_name": "灶掌柜模拟单店账户",
+          "account_type": "Shop"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0001",
+    "now": 1794789000
+  }
+}

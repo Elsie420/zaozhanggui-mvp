@@ -1,0 +1,32 @@
+{
+  "BaseResp": {
+    "StatusCode": 0,
+    "StatusMessage": ""
+  },
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "has_more": false,
+    "next_cursor": "",
+    "products": [
+      {
+        "online_status": 1,
+        "product": {
+          "product_id": "900000000000202",
+          "product_name": "双人分享套餐",
+          "biz_line": 1,
+          "category_id": 1001,
+          "product_type": 1
+        }
+      }
+    ]
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0003",
+    "now": 1794789000
+  }
+}

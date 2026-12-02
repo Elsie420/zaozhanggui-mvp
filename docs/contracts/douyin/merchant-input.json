@@ -1,0 +1,47 @@
+{
+  "format": "internal_merchant_input_not_official_api",
+  "source_environment": "LOCAL_MOCK",
+  "fixture_version": "2026-11-16.m1",
+  "input_source": "EXAMPLE_OWNER_INPUT",
+  "confirmed_at": "2026-11-16T08:30:00+08:00",
+  "currency": "CNY",
+  "money_unit": "fen",
+  "note": "Example owner-confirmed package definitions, reference prices and costs. Not fetched from Douyin. category_id=1001 in raw products is synthetic and not a verified writable taxonomy value.",
+  "target_food_packaging_margin_bps": 4500,
+  "packages": [
+    {
+      "product_id": "900000000000201",
+      "sku_id": "900000000000301",
+      "single_sku_confirmed": true,
+      "package_name": "招牌牛腩饭单人餐",
+      "reference_price_fen": 3800,
+      "contents": [
+        {
+          "name": "招牌牛腩饭",
+          "quantity": 1,
+          "ingredient_cost_fen": 2000
+        }
+      ],
+      "packaging_cost_fen": 200,
+      "total_cost_fen": 2200
+    },
+    {
+      "product_id": "900000000000202",
+      "sku_id": "900000000000302",
+      "sku_binding_source": "ORDER_PRODUCT_REFERENCE_OWNER_CONFIRMATION",
+      "sku_evidence_order_id": "900000000001003",
+      "single_sku_confirmed": true,
+      "package_name": "双人分享套餐",
+      "reference_price_fen": 8800,
+      "contents": [
+        {
+          "name": "双人分享餐",
+          "quantity": 1,
+          "ingredient_cost_fen": 4200
+        }
+      ],
+      "packaging_cost_fen": 200,
+      "total_cost_fen": 4400
+    }
+  ]
+}

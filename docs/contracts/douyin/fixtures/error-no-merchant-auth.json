@@ -1,0 +1,14 @@
+{
+  "data": {
+    "error_code": 2119005,
+    "description": "merchant authorization required"
+  },
+  "extra": {
+    "error_code": 2119005,
+    "description": "merchant authorization required",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0023",
+    "now": 1794789000
+  }
+}

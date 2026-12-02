@@ -1,0 +1,55 @@
+{
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "total": 4,
+    "records": [
+      {
+        "verify_id": "900000000003007",
+        "certificate_id": "900000000002071",
+        "verify_time": 1794722400,
+        "status": 1,
+        "verify_type": 5,
+        "can_cancel": false,
+        "cursor": "mock-verify-3",
+        "amount": {
+          "original_amount": 8800,
+          "pay_amount": 8800
+        },
+        "sku": {
+          "sku_id": "900000000000302",
+          "product_id": "900000000000202",
+          "account_id": "900000000000001",
+          "title": "双人分享套餐"
+        }
+      },
+      {
+        "verify_id": "900000000003008",
+        "certificate_id": "900000000002081",
+        "verify_time": 1794729600,
+        "status": 2,
+        "verify_type": 5,
+        "can_cancel": false,
+        "cursor": "mock-verify-4",
+        "amount": {
+          "original_amount": 3800,
+          "pay_amount": 3800
+        },
+        "sku": {
+          "sku_id": "900000000000301",
+          "product_id": "900000000000201",
+          "account_id": "900000000000001",
+          "title": "招牌牛腩饭单人餐"
+        }
+      }
+    ]
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0008",
+    "now": 1794789000
+  }
+}

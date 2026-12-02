@@ -1,0 +1,84 @@
+{
+  "result": "passed",
+  "container": "zaozhanggui-multiplatform-empty-qa-20261117",
+  "before": {
+    "revision": "0003_multiplatform",
+    "platforms": {
+      "DOUYIN_LIFE": {
+        "source": "c064a73b-79d4-49ad-9321-d3b83ea3beb4",
+        "products": 2,
+        "reports": 2,
+        "names": [
+          "双人分享套餐",
+          "招牌牛腩饭单人餐"
+        ]
+      },
+      "MEITUAN_CATERING": {
+        "source": "d507b703-6717-4583-98a6-5f3b2c9c4982",
+        "products": 3,
+        "reports": 2,
+        "names": [
+          "模拟招牌单人餐",
+          "模拟主食二选一",
+          "模拟100元代金券"
+        ]
+      },
+      "TAOBAO_SHANGOU_INSTORE": {
+        "source": "13f53902-7c33-410f-aa1e-4b1a86992016",
+        "products": 3,
+        "reports": 2,
+        "names": [
+          "单人招牌饭套餐",
+          "双人可选套餐",
+          "到店代金券"
+        ]
+      }
+    },
+    "bills": 3,
+    "source_count": 3
+  },
+  "after": {
+    "revision": "0003_multiplatform",
+    "platforms": {
+      "DOUYIN_LIFE": {
+        "source": "ab757373-7302-4f60-b121-2e54335288e3",
+        "products": 2,
+        "reports": 1,
+        "names": [
+          "双人分享套餐",
+          "招牌牛腩饭单人餐"
+        ]
+      },
+      "MEITUAN_CATERING": {
+        "source": "2e56873f-32a0-4246-a5cc-9b7df3b3085e",
+        "products": 3,
+        "reports": 1,
+        "names": [
+          "模拟招牌单人餐",
+          "模拟主食二选一",
+          "模拟100元代金券"
+        ]
+      },
+      "TAOBAO_SHANGOU_INSTORE": {
+        "source": "6b44f184-e89c-4618-ae33-6dc74a3944bd",
+        "products": 3,
+        "reports": 1,
+        "names": [
+          "单人招牌饭套餐",
+          "双人可选套餐",
+          "到店代金券"
+        ]
+      }
+    },
+    "bills": 3,
+    "source_count": 6
+  },
+  "checks": [
+    "empty-volume startup",
+    "three persisted platform products/reports",
+    "three sanitized bills",
+    "runtime edit persisted",
+    "restart restores current mock",
+    "old sources retained"
+  ]
+}

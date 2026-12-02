@@ -1,0 +1,31 @@
+{
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "has_more": true,
+    "cursor": "mock-refund-next",
+    "after_sale_order_list": [
+      {
+        "after_sale_id": "900000000004004",
+        "status": 50,
+        "order_id": "900000000001004",
+        "refund_info_list": [
+          {
+            "refund_id": "900000000005004",
+            "certificate_id": "900000000002041",
+            "order_item_id": "mock-item-4-1",
+            "refund_status": 500
+          }
+        ]
+      }
+    ]
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0010",
+    "now": 1794789000
+  }
+}

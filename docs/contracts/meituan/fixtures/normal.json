@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "products": [
+    {"offset": 0, "limit": 100, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-products-1", "data": {
+      "hasMore": true,
+      "dealInfos": [
+        {"dealId": 910001, "dealTitle": "模拟招牌单人餐", "dealPrice": 38.0, "dealValue": 48.0, "dealMenu": "[[{\"type\":\"0\",\"content\":\"套餐\"},{\"type\":\"128\",\"content\":\"招牌饭\",\"specification\":\"一份\",\"price\":\"48\",\"total\":\"48\"}]]", "isVoucher": false, "isHide": false, "saleStatus": 1},
+        {"dealId": 910002, "dealTitle": "模拟主食二选一", "dealPrice": 28.0, "dealValue": 36.0, "dealMenu": "[[{\"type\":\"0\",\"content\":\"主食\",\"choiceType\":\"1\",\"choiceNum\":\"1\",\"choiceTotal\":\"2\"},{\"type\":\"128\",\"content\":\"牛肉饭\",\"specification\":\"一份\"},{\"type\":\"128\",\"content\":\"鸡肉饭\",\"specification\":\"一份\"}]]", "isVoucher": false, "isHide": false, "saleStatus": 1}
+      ]
+    }}},
+    {"offset": 2, "limit": 100, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-products-2", "data": {
+      "hasMore": false,
+      "dealInfos": [{"dealId": 910003, "dealTitle": "模拟100元代金券", "dealPrice": 88.0, "dealValue": 100.0, "dealMenu": "[]", "isVoucher": true, "isHide": false, "saleStatus": 1}]
+    }}}
+  ],
+  "verifications": [
+    {"offset": 0, "limit": 200, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-verifications-1", "data": {
+      "total": 5,
+      "couponCodes": [
+        {"couponCode": "MOCK-COUPON-001", "couponStatusDesc": "已使用", "couponCancelStatus": 1, "couponUseTime": "2026-11-15 12:10:00", "couponBuyPrice": 38.0, "dealTitle": "模拟招牌单人餐", "dealValue": 48.0, "isVerifyPay": 2, "isVoucher": false, "verifyAcct": "演示验券员"},
+        {"couponCode": "MOCK-COUPON-002", "couponStatusDesc": "已使用", "couponCancelStatus": 0, "couponUseTime": "2026-11-15 18:10:00", "couponBuyPrice": 28.0, "dealTitle": "模拟主食二选一", "dealValue": 36.0, "isVerifyPay": 2, "isVoucher": false, "verifyAcct": "演示验券员"}
+      ]
+    }}},
+    {"offset": 2, "limit": 200, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-verifications-2", "data": {
+      "total": 5,
+      "couponCodes": [
+        {"couponCode": "MOCK-COUPON-003", "couponStatusDesc": "未使用", "couponCancelStatus": 0, "couponBuyPrice": 38.0, "isVerifyPay": 2, "isVoucher": false},
+        {"couponCode": "MOCK-COUPON-004", "couponStatusDesc": "已使用", "couponCancelStatus": 1, "couponUseTime": "2026-11-14 23:59:59", "couponBuyPrice": 38.0, "isVerifyPay": 2, "isVoucher": false}
+      ]
+    }}},
+    {"offset": 4, "limit": 200, "response": {"code": "OP_SUCCESS", "msg": "成功", "traceId": "mock-mt-verifications-3", "data": {
+      "total": 5,
+      "couponCodes": [{"couponCode": "MOCK-COUPON-005", "couponStatusDesc": "已退款", "couponCancelStatus": 0, "couponBuyPrice": 88.0, "isVerifyPay": 2, "isVoucher": true}]
+    }}}
+  ]
+}

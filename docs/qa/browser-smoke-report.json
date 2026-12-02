@@ -1,0 +1,259 @@
+{
+  "started_at": "2026-11-17T12:03:28.434Z",
+  "origin": "http://localhost:7861",
+  "steps": [
+    {
+      "name": "desktop login",
+      "result": "passed",
+      "elapsed_ms": 4401
+    },
+    {
+      "name": "prepare normal demo source through UI",
+      "result": "passed",
+      "elapsed_ms": 27111,
+      "details": {
+        "task_id": "68066aed-db66-4fd6-9b9d-cedd8686a998",
+        "status": "succeeded"
+      }
+    },
+    {
+      "name": "desktop normal-day report 316 / 6 / 214",
+      "result": "passed",
+      "elapsed_ms": 604
+    },
+    {
+      "name": "desktop report evidence",
+      "result": "passed",
+      "elapsed_ms": 1288,
+      "details": {
+        "支付订单": 8,
+        "核销记录": 4,
+        "售后记录": 3
+      }
+    },
+    {
+      "name": "desktop synchronize report through task monitor",
+      "result": "passed",
+      "elapsed_ms": 6908,
+      "details": {
+        "task_id": "cbb08178-e077-49f6-aa26-164b44a7b33b",
+        "status": "succeeded"
+      }
+    },
+    {
+      "name": "desktop package measurement and draft",
+      "result": "passed",
+      "elapsed_ms": 3586,
+      "details": {
+        "task_id": "3a32d12e-8e95-4c2e-993d-d7df559046e2",
+        "status": "succeeded"
+      }
+    },
+    {
+      "name": "draft ¥39 blocks confirmation; ¥40 confirms and exports",
+      "result": "passed",
+      "elapsed_ms": 3762,
+      "details": {
+        "export": "confirmed-draft.md",
+        "bytes": 557
+      }
+    },
+    {
+      "name": "merchant registration keeps leading zeroes and Live stays blocked",
+      "result": "passed",
+      "elapsed_ms": 3977,
+      "details": {
+        "check": {
+          "task_id": "76fa1a94-a579-464f-83b6-1949ea112239",
+          "status": "blocked"
+        },
+        "live_block_status": 409,
+        "blockers": 9
+      }
+    },
+    {
+      "name": "mobile login",
+      "result": "passed",
+      "elapsed_ms": 4222
+    },
+    {
+      "name": "mobile normal-day report and layout",
+      "result": "passed",
+      "elapsed_ms": 945
+    },
+    {
+      "name": "mobile evidence and layout",
+      "result": "passed",
+      "elapsed_ms": 1517,
+      "details": {
+        "支付订单": 8,
+        "核销记录": 4,
+        "售后记录": 3
+      }
+    },
+    {
+      "name": "mobile products and draft layout",
+      "result": "passed",
+      "elapsed_ms": 1403
+    },
+    {
+      "name": "mobile merchant connection and Live gate layout",
+      "result": "passed",
+      "elapsed_ms": 668
+    },
+    {
+      "name": "browser console and network clean",
+      "result": "passed",
+      "elapsed_ms": 3,
+      "details": {
+        "checked_pages": 14,
+        "expected_unauthenticated_requests": 2
+      }
+    }
+  ],
+  "screenshots": [
+    "desktop-login.png",
+    "desktop-overview.png",
+    "desktop-evidence.png",
+    "desktop-products.png",
+    "desktop-draft.png",
+    "desktop-draft-rejected39.png",
+    "desktop-draft-confirmed.png",
+    "desktop-connection.png",
+    "mobile-login.png",
+    "mobile-overview.png",
+    "mobile-evidence.png",
+    "mobile-products.png",
+    "mobile-draft.png",
+    "mobile-connection.png"
+  ],
+  "layouts": [
+    {
+      "screenshot": "desktop-login.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-overview.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-evidence.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-products.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-draft.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-draft-rejected39.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-draft-confirmed.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "desktop-connection.png",
+      "viewport": 1366,
+      "width": 1366,
+      "offenders": []
+    },
+    {
+      "screenshot": "mobile-login.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": [
+        {
+          "tag": "DIV",
+          "class": "login-art",
+          "right": 406,
+          "left": 216
+        },
+        {
+          "tag": "SPAN",
+          "class": "art-circle art-circle-one",
+          "right": 396,
+          "left": 216
+        },
+        {
+          "tag": "SPAN",
+          "class": "art-circle art-circle-two",
+          "right": 396,
+          "left": 256
+        },
+        {
+          "tag": "svg",
+          "class": "[object SVGAnimatedString]",
+          "right": 392,
+          "left": 230
+        }
+      ]
+    },
+    {
+      "screenshot": "mobile-overview.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": []
+    },
+    {
+      "screenshot": "mobile-evidence.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": []
+    },
+    {
+      "screenshot": "mobile-products.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": []
+    },
+    {
+      "screenshot": "mobile-draft.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": []
+    },
+    {
+      "screenshot": "mobile-connection.png",
+      "viewport": 390,
+      "width": 390,
+      "offenders": []
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "request_failures": [],
+  "http_errors": [],
+  "result": "passed",
+  "expected_http_errors": [
+    {
+      "method": "GET",
+      "url": "http://localhost:7861/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:7861/api/v1/auth/me",
+      "status": 401
+    }
+  ],
+  "finished_at": "2026-11-17T12:04:39.615Z"
+}

@@ -1,0 +1,6 @@
+.package-workspace{min-width:0}
+.package-workspace-tabs{gap:24px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.package-workspace-tabs>button{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:0;padding-bottom:13px;min-height:38px}
+.main-content:has(.package-workspace[data-view="costing"])>.scope-toolbar{display:none}
+.main-content:has(.package-workspace[data-view="costing"])>.error-box{display:none}
+@media(max-width:600px){.package-workspace-tabs{gap:20px;margin-bottom:18px}.package-workspace-tabs>button{font-size:11px}}

@@ -1,0 +1,37 @@
+{
+  "BaseResp": {
+    "StatusCode": 0,
+    "StatusMessage": ""
+  },
+  "data": {
+    "error_code": 0,
+    "description": "",
+    "has_more": true,
+    "next_cursor": "mock-goods-next",
+    "products": [
+      {
+        "online_status": 1,
+        "product": {
+          "product_id": "900000000000201",
+          "product_name": "招牌牛腩饭单人餐",
+          "biz_line": 1,
+          "category_id": 1001,
+          "product_type": 1
+        },
+        "sku": {
+          "sku_id": "900000000000301",
+          "sku_name": "单人套餐",
+          "status": 1
+        }
+      }
+    ]
+  },
+  "extra": {
+    "error_code": 0,
+    "description": "",
+    "sub_error_code": 0,
+    "sub_description": "",
+    "logid": "mock-log-0002",
+    "now": 1794789000
+  }
+}
